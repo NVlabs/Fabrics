@@ -1,0 +1,56 @@
+# Robot configuration for Franka Panda (7-DOF arm + 2-DOF parallel-jaw gripper).
+# Used by GlobalFabric to construct fabric terms for this robot.
+
+robot:
+  asset_tree: franka
+  # Kinematics + visualization both use the single fabric asset (real links +
+  # baked visual collision spheres + palm/control markers, fixed base). URDF is
+  # retired at runtime; the fabric resolves task frames as parent-link FK +
+  # baked offset.
+  robot_dir_name: "franka_sim"
+  robot_name: "franka_fabric"
+  kinematics_source: "usd"
+  fabric_params_filename: "franka_fabric_params.yaml"
+
+  viz_robot_dir_name: "franka_sim"
+  viz_robot_name: "franka_fabric"
+  sim_dt: 0.008333333333333333
+  fabrics_dt: 0.016666666666666666
+  fabric_decimation: 2
+
+  # Default joint config in radians (length = num_joints = 9)
+  # 7 arm joints (standard "ready" pose) + 2 finger joints (fully open at 4 cm).
+  default_config_rad: [0.0, -0.785398, 0.0, -2.356194, 0.0, 1.570796, 0.785398,
+                       0.04, 0.04]
+
+  body_parts:
+    - name: "right_arm"
+      type: "arm"
+      joint_names: ["panda_joint1", "panda_joint2", "panda_joint3",
+                     "panda_joint4", "panda_joint5", "panda_joint6",
+                     "panda_joint7"]
+      root_frame: "panda_link0"
+      peak_torque: 30.
+      cspace_attractor_param_key: "arm_cspace_attractor"
+      geom_cspace_attractor_param_key: "arm_geom_cspace_attractor"
+      palm_control_point_frames:
+        - "r_palm_ctrl"
+        - "r_palm_ctrl_xp"
+        - "r_palm_ctrl_xn"
+        - "r_palm_ctrl_yp"
+        - "r_palm_ctrl_yn"
+        - "r_palm_ctrl_zp"
+        - "r_palm_ctrl_zn"
+      palm_attractor_param_key: "palm_attractor"
+      # Frame in which palm pose targets are expressed. For this fixed-base
+      # arm the URDF root link is identity in world; this matches legacy
+      # world-frame behavior bit-exactly.
+      pose_target_frame: "panda_link0"
+
+    - name: "right_hand"
+      type: "hand"
+      joint_names: ["panda_finger_joint1", "panda_finger_joint2"]
+      root_frame: "panda_hand"
+      peak_torque: 20.
+      cspace_attractor_param_key: "hand_cspace_attractor"
+      geom_cspace_attractor_param_key: "hand_geom_cspace_attractor"

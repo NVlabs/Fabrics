@@ -1,0 +1,137 @@
+{
+  "schema_version": 2,
+  "scope": "Terms and provenance of separately fetched asset revisions; no asset payloads are included",
+  "exports": [
+    {
+      "root": "hf://datasets/nvidia/dex-assets@fd90da618d15ea2616a479e769b6102d497f3ced/robots/droid",
+      "asset_payload_distribution": "Fetched separately; not bundled in this software package",
+      "provenance_record": "https://huggingface.co/datasets/nvidia/dex-assets/blob/fd90da618d15ea2616a479e769b6102d497f3ced/robots/droid/ATTRIBUTION.md",
+      "retained_notices": [
+        {
+          "path": "ATTRIBUTION.md",
+          "size": 12198,
+          "sha256": "ec40c80d82d34d47f6d333158c2b79aabe98f5cb934660e72e574338b3d5ec5f",
+          "source": "https://huggingface.co/datasets/nvidia/dex-assets/blob/fd90da618d15ea2616a479e769b6102d497f3ced/robots/droid/ATTRIBUTION.md",
+          "retained_copy": "droid/ATTRIBUTION.md"
+        },
+        {
+          "path": "LICENSE",
+          "size": 17332,
+          "sha256": "6fff26f7925831355b17bfb7a742591d76f58c75d0a2783b5a307148aff72d14",
+          "source": "https://huggingface.co/datasets/nvidia/dex-assets/blob/fd90da618d15ea2616a479e769b6102d497f3ced/robots/droid/LICENSE",
+          "retained_copy": "droid/LICENSE"
+        },
+        {
+          "path": "NOTICE",
+          "size": 725,
+          "sha256": "01aaff7439f81adcb431937213f73f2f4eda76da2814ffa65d0b48e573e3bfd2",
+          "source": "https://huggingface.co/datasets/nvidia/dex-assets/blob/fd90da618d15ea2616a479e769b6102d497f3ced/robots/droid/NOTICE",
+          "retained_copy": "droid/NOTICE"
+        }
+      ],
+      "scope_and_conditions": "Panda-derived geometry retains Apache-2.0. Robotiq-derived meshes retain BSD-3-Clause with the PickNik copyright, conditions and disclaimer. NVIDIA assembly and FR3 authoring are separately identified. Panda geometry and FR3 modifications have distinct recorded origins."
+    },
+    {
+      "root": "hf://datasets/nvidia/dex-assets@fd90da618d15ea2616a479e769b6102d497f3ced/objects/fabrics_objects",
+      "asset_payload_distribution": "Fetched separately; not bundled in this software package",
+      "provenance_record": "https://huggingface.co/datasets/nvidia/dex-assets/blob/fd90da618d15ea2616a479e769b6102d497f3ced/objects/fabrics_objects/ATTRIBUTION.md",
+      "retained_notices": [
+        {
+          "path": "ATTRIBUTION.md",
+          "size": 1237,
+          "sha256": "6c5cffd711b5bd4878949599a3a87078f7f3879817bc0d1601043510565753be",
+          "source": "https://huggingface.co/datasets/nvidia/dex-assets/blob/fd90da618d15ea2616a479e769b6102d497f3ced/objects/fabrics_objects/ATTRIBUTION.md",
+          "retained_copy": "fabrics_objects/ATTRIBUTION.md"
+        },
+        {
+          "path": "LICENSE",
+          "size": 4791,
+          "sha256": "7bf0803675534140f598c9a2ea396bafa1a3c50808dfd1270e9a5790412e7d23",
+          "source": "https://huggingface.co/datasets/nvidia/dex-assets/blob/fd90da618d15ea2616a479e769b6102d497f3ced/objects/fabrics_objects/LICENSE",
+          "retained_copy": "fabrics_objects/LICENSE"
+        }
+      ],
+      "scope_and_conditions": "NVIDIA-authored primitive meshes, URDFs and mesh table under the NVIDIA license retained with this exact export."
+    },
+    {
+      "root": "hf://datasets/nvidia/dex-assets@fd90da618d15ea2616a479e769b6102d497f3ced/robots/franka",
+      "asset_payload_distribution": "Fetched separately; not bundled in this software package",
+      "provenance_record": "https://huggingface.co/datasets/nvidia/dex-assets/blob/fd90da618d15ea2616a479e769b6102d497f3ced/robots/franka/ATTRIBUTION.md",
+      "retained_notices": [
+        {
+          "path": "ATTRIBUTION.md",
+          "size": 6937,
+          "sha256": "b42ac250bbc9168602e093564ba5478e422f2cb7b2e9ff5552aea2f8a0cc379e",
+          "source": "https://huggingface.co/datasets/nvidia/dex-assets/blob/fd90da618d15ea2616a479e769b6102d497f3ced/robots/franka/ATTRIBUTION.md",
+          "retained_copy": "franka/ATTRIBUTION.md"
+        },
+        {
+          "path": "LICENSE",
+          "size": 15512,
+          "sha256": "8da0e1e8dfc9419d0e4f36dbf6389087b6a899d9914710093629664bf8a06a02",
+          "source": "https://huggingface.co/datasets/nvidia/dex-assets/blob/fd90da618d15ea2616a479e769b6102d497f3ced/robots/franka/LICENSE",
+          "retained_copy": "franka/LICENSE"
+        },
+        {
+          "path": "NOTICE",
+          "size": 725,
+          "sha256": "01aaff7439f81adcb431937213f73f2f4eda76da2814ffa65d0b48e573e3bfd2",
+          "source": "https://huggingface.co/datasets/nvidia/dex-assets/blob/fd90da618d15ea2616a479e769b6102d497f3ced/robots/franka/NOTICE",
+          "retained_copy": "franka/NOTICE"
+        }
+      ],
+      "scope_and_conditions": "Panda geometry, including converted and simplified meshes, retains Apache-2.0 and its NOTICE. NVIDIA assembly, control frames and USD additions have separately recorded NVIDIA terms."
+    },
+    {
+      "root": "hf://datasets/nvidia/dex-assets@fd90da618d15ea2616a479e769b6102d497f3ced/robots/kuka_allegro",
+      "asset_payload_distribution": "Fetched separately; not bundled in this software package",
+      "provenance_record": "https://huggingface.co/datasets/nvidia/dex-assets/blob/fd90da618d15ea2616a479e769b6102d497f3ced/robots/kuka_allegro/ATTRIBUTION.md",
+      "retained_notices": [
+        {
+          "path": "ATTRIBUTION.md",
+          "size": 6580,
+          "sha256": "524ac5bab118ac26ca596ca75adeed322a8eaf9dda8ce0f8af7db920164c83d1",
+          "source": "https://huggingface.co/datasets/nvidia/dex-assets/blob/fd90da618d15ea2616a479e769b6102d497f3ced/robots/kuka_allegro/ATTRIBUTION.md",
+          "retained_copy": "kuka_allegro/ATTRIBUTION.md"
+        },
+        {
+          "path": "LICENSE",
+          "size": 8607,
+          "sha256": "b77f9872a25ae0e81990bfd530347309a583aca25d21d68c55f125a53258a875",
+          "source": "https://huggingface.co/datasets/nvidia/dex-assets/blob/fd90da618d15ea2616a479e769b6102d497f3ced/robots/kuka_allegro/LICENSE",
+          "retained_copy": "kuka_allegro/LICENSE"
+        }
+      ],
+      "scope_and_conditions": "KUKA geometry is identified with iiwa_stack BSD-2-Clause terms. The Allegro BSD-2-Clause attribution is indirect through cuRobo; a direct mesh match to SimLab's repository was not established. NVIDIA end-link, BioTac and mount meshes and assembly/USD authoring have separately recorded NVIDIA terms."
+    },
+    {
+      "root": "hf://datasets/nvidia/dex-assets@86d1cd4bdd33087200090e796fb4d7b1abbe0207/robots/rizon4s_sharpa/v4",
+      "asset_payload_distribution": "Fetched separately; not bundled in this software package",
+      "provenance_record": "https://huggingface.co/datasets/nvidia/dex-assets/blob/86d1cd4bdd33087200090e796fb4d7b1abbe0207/robots/rizon4s_sharpa/v4/ATTRIBUTION.md",
+      "retained_notices": [
+        {
+          "path": "ATTRIBUTION.md",
+          "size": 11102,
+          "sha256": "6520ec167359d28344b5f8bd0bd8a3b1eb3855c4c44571a4248126cca8863c58",
+          "source": "https://huggingface.co/datasets/nvidia/dex-assets/blob/86d1cd4bdd33087200090e796fb4d7b1abbe0207/robots/rizon4s_sharpa/v4/ATTRIBUTION.md",
+          "retained_copy": "rizon4s_sharpa/ATTRIBUTION.md"
+        },
+        {
+          "path": "LICENSE",
+          "size": 18380,
+          "sha256": "a16aa85889c158f164862c25bbffae95f253599cf3c9181f61a033cc4a5ea96a",
+          "source": "https://huggingface.co/datasets/nvidia/dex-assets/blob/86d1cd4bdd33087200090e796fb4d7b1abbe0207/robots/rizon4s_sharpa/v4/LICENSE",
+          "retained_copy": "rizon4s_sharpa/LICENSE"
+        },
+        {
+          "path": "NOTICE",
+          "size": 1020,
+          "sha256": "053fad5be16b21d6189d8a30749a8975bb859ff7f0883416b9542579a43fde15",
+          "source": "https://huggingface.co/datasets/nvidia/dex-assets/blob/86d1cd4bdd33087200090e796fb4d7b1abbe0207/robots/rizon4s_sharpa/v4/NOTICE",
+          "retained_copy": "rizon4s_sharpa/NOTICE"
+        }
+      ],
+      "scope_and_conditions": "Flexiv and Sharpa geometry and NVIDIA modifications retain the recorded Apache-2.0 terms and Sharpa NOTICE; NVIDIA authoring and photographed robot textures remain separately identified. The v4 export excludes Basler camera-housing STLs, embedded visual and physical-collision meshes and dedicated appearance materials. The original ordered 64-sphere controller model and 116-link combined sphere URDF are retained, including the numeric camera surrogate originally fitted from the former housing mesh. The removed housing is not a sphere-generation input; a full regeneration must explicitly preserve the authored numeric surrogate. Optical rigid body, fixed joint, calibration and existing inertial values are retained. Removing the housing changes rendered and physical mesh-collision geometry; historical model evaluations describe the original assets."
+    }
+  ]
+}

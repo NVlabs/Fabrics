@@ -1,0 +1,46 @@
+# Copyright (c) 2022, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+
+# NVIDIA CORPORATION, its affiliates and licensors retain all intellectual
+# property and proprietary rights in and to this material, related
+# documentation and any modifications thereto. Any use, reproduction,
+# disclosure or distribution of this material and related documentation
+# without an express license agreement from NVIDIA CORPORATION or
+# its affiliates is strictly prohibited.
+
+# World for the droid_fr3 robot: the real 1.2 m deep Droid bench. The stock
+# droid_boxes.yaml world keeps its own, larger table.
+
+table:
+  env_index: all
+  type: box
+  # 1.2 m deep (x) x 0.9 m wide (y) x 0.03 m thick. Matches the real bench
+  # table. A simulated visual table must have the same size so the fabric
+  # repels from the whole surface the robot can see.
+  scaling: 1.2 0.9 0.03
+  # transform.z = -0.015 puts the 0.03 m thick box top at z = 0.0 in robot
+  # frame, aligning the table surface with the Droid mounting plate. Do NOT
+  # raise the table without also raising the robot base to match,
+  # otherwise the robot base ends up embedded inside the table and fabric
+  # body_repulsion drives the arm straight down into the table top.
+  # transform.x = -0.69 places the table centre 0.69 m in front of the base, so
+  # the near edge sits 0.09 m from the base centre (1.2 m deep table). That is
+  # 2 cm clear of the robot pedestal front at 0.07 m, which is as close as the
+  # real bench can be pushed: any nearer and the top would run into the base.
+  # A simulated visual table belongs at the same x, or it and this box split apart.
+  transform: -0.69 0.0 -0.015 0. 0. 0. 1.
+
+# Outer lateral fabric rails (collision-only, sim-only): run the table depth (x),
+# 1 m tall from the table top, at y=+-0.5, outside the y=+-0.45 table edge and
+# clear of the y=+-0.4 object spawn, so they cap extreme sideways arm motion
+# without fighting edge grasps.
+left_wall:
+  env_index: all
+  type: box
+  scaling: 1.2 .03 1.
+  transform: -0.69 -.5 .5 0. 0. 0. 1.
+
+right_wall:
+  env_index: all
+  type: box
+  scaling: 1.2 .03 1.
+  transform: -0.69 .5 .5 0. 0. 0. 1.

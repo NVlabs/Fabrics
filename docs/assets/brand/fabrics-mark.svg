@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 82 82" width="82" height="82" role="img" aria-label="Fabrics">
+  <rect width="82" height="82" rx="23" fill="#578e0a"/>
+  <g fill="none" stroke="#f1f6e9" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M14 38C20 24 38 17 54 23"/>
+    <path d="M14 58C24 50 32 34 44 30C48 28.6 51 27.4 54.5 26.2"/>
+    <path d="M24 69C44 71 55 55 58 32"/>
+    <circle cx="61" cy="25" r="6.5" fill="#f1f6e9"/>
+  </g>
+</svg>

@@ -1,0 +1,65 @@
+# Robot-specific fabric parameters for KUKA arm + Allegro hand
+# 7 arm joints + 16 hand joints = 23 total
+# Shared attractor/repulsion params are in global_fabric_params.yaml
+
+fabric_params:
+    body_repulsion:
+        collision_sphere_pairs: []
+        collision_link_prefix_pairs: [["palm_link", "iiwa7_link_2"],
+                                      ["index_link_1", "iiwa7_link_2"],
+                                      ["index_link_2", "iiwa7_link_2"],
+                                      ["index_link_3", "iiwa7_link_2"],
+                                      ["middle_link_1", "iiwa7_link_2"],
+                                      ["middle_link_2", "iiwa7_link_2"],
+                                      ["middle_link_3", "iiwa7_link_2"],
+                                      ["ring_link_1", "iiwa7_link_2"],
+                                      ["ring_link_2", "iiwa7_link_2"],
+                                      ["ring_link_3", "iiwa7_link_2"],
+                                      ["thumb_link_1", "iiwa7_link_2"],
+                                      ["thumb_link_2", "iiwa7_link_2"],
+                                      ["thumb_link_3", "iiwa7_link_2"]]
+    # Speed-limit overrides on the shared global attractor blocks (deep-merged
+    # over global_fabric_params.yaml, which keeps them disabled by default).
+    # Arm caps are the KUKA iiwa 7 R800 per-axis velocity limits (rad/s) from the
+    # datasheet; the URDF ships a uniform 10 rad/s placeholder instead.
+    arm_cspace_attractor:
+        speed_control: True
+        velocity_max: [1.7104, 1.7104, 1.7453, 2.2689, 2.4435, 3.1416, 3.1416]
+        speed_scale: 0.5
+    hand_cspace_attractor:
+        speed_control: True
+        velocity_max: 10.0
+        speed_scale: 1.0
+    # Palm attractor acts on stacked xyz control points. grouped_l2 caps each
+    # point's Cartesian speed (L2 over its xyz velocity) at 1.0 m/s in any
+    # direction (KUKA publishes no TCP spec; 1 m/s is a standard choice).
+    palm_attractor:
+        speed_control: True
+        speed_control_mode: grouped_l2
+        speed_control_group_dim: 3
+        velocity_max: 1.0
+        speed_scale: 1.0
+    cspace_damping:
+        gain: 10.
+    # Legacy energy-based speed regulator, superseded by the per-attractor
+    # velocity caps above: it damped globally once total kinetic energy exceeded
+    # energy_target, which bounds energy rather than any individual joint or
+    # Cartesian speed. Flagged off rather than deleted — the machinery in
+    # BaseFabric.eval_natural is intact, so flipping active back to True restores
+    # the old behavior for comparison.
+    speed_control:
+        active: False
+        energy_target: 1.
+        damping: 100.
+    joint_limits:
+        active: True
+        acceleration: [7.5, 7.5, 10., 10., 10., 20., 20.,
+                       22.5, 22.5, 22.5, 22.5,
+                       22.5, 22.5, 22.5, 22.5,
+                       22.5, 22.5, 22.5, 22.5,
+                       22.5, 22.5, 22.5, 22.5]
+        jerk: [3750., 3750., 5000., 5000., 5000., 10000., 10000.,
+               2250., 2250., 2250., 2250.,
+               2250., 2250., 2250., 2250.,
+               2250., 2250., 2250., 2250.,
+               2250., 2250., 2250., 2250.]

@@ -1,0 +1,9 @@
+# The asset tree each robot config's asset_tree names, and the primitive world objects, each pinned
+# by dataset, full commit and folder (utils/robot_trees.py fetches them). A new upload changes its
+# pin here to the commit the upload returned; dataset history is never rewritten.
+
+droid: "hf://datasets/nvidia/dex-assets@fd90da618d15ea2616a479e769b6102d497f3ced/robots/droid"
+fabrics_objects: "hf://datasets/nvidia/dex-assets@fd90da618d15ea2616a479e769b6102d497f3ced/objects/fabrics_objects"
+franka: "hf://datasets/nvidia/dex-assets@fd90da618d15ea2616a479e769b6102d497f3ced/robots/franka"
+kuka_allegro: "hf://datasets/nvidia/dex-assets@fd90da618d15ea2616a479e769b6102d497f3ced/robots/kuka_allegro"
+rizon4s_sharpa: "hf://datasets/nvidia/dex-assets@86d1cd4bdd33087200090e796fb4d7b1abbe0207/robots/rizon4s_sharpa/v4"

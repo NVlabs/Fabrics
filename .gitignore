@@ -1,0 +1,73 @@
+# Copyright (c) 2021, NVIDIA CORPORATION & AFFILIATES.  All rights reserved.
+#
+# This work is made available under the NVIDIA License. See the LICENSE file in the
+# repository root for its terms.
+
+#######################################################
+# KEEP ITEMS IN ALPHABETICAL ORDER WITHIN THEIR GROUP #
+#######################################################
+
+# Temporary and binary files
+*~
+*.cfg
+*.log
+*.pot
+*.py[cod]
+*.orig
+*.so
+*.swo
+*.swp
+*/.ipynb_checkpoints/*
+.DS_Store
+.cache/*
+.thumbs/*
+__pycache__/*
+
+# Project files
+.ropeproject
+.project
+.pydevproject
+.settings
+.idea
+.vscode
+tags
+
+# Package files
+*.egg
+*.eggs/
+.installed.cfg
+*.egg-info
+
+# Unittest and coverage
+htmlcov/*
+.coverage
+.coverage.*
+.tox
+junit*.xml
+coverage.xml
+.pytest_cache/
+
+# Build and docs folder/files
+_build/*
+_coverage/*
+build/*
+dist/*
+sdist/*
+.docs-build/
+site/
+cover/*
+MANIFEST
+
+# Per-project virtualenvs
+.venv*/
+.conda*/
+venv*/*
+
+# Jupyter files
+*checkpoint.ipynb
+
+# GUI test recordings (artifacts)
+examples/recording_*.mp4
+
+# Isaac asset-browser thumbnail cache
+.thumbs/

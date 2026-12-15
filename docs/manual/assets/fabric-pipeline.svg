@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 560" role="img" aria-labelledby="title desc">
+  <title id="title">One fabric step</title>
+  <desc id="desc">Task maps take the batched joint position and velocity into task spaces. Fabric terms and energies in each task space produce a metric and a force. The base fabric pulls them back through the task map Jacobians and sums them in joint space. The integrator computes the joint acceleration and advances position and velocity, which feed the next step.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0 9 4.5 0 9Z" fill="#40772b"/></marker>
+    <marker id="muted-arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0 9 4.5 0 9Z" fill="#77827a"/></marker>
+    <style>
+      text{font-family:Arial,Helvetica,sans-serif;fill:#213129}
+      .eyebrow{font-size:12px;font-weight:700;letter-spacing:2px;fill:#49693b}
+      .heading{font-size:26px;font-weight:700}
+      .name{font-size:19px;font-weight:700}
+      .body{font-size:15px;fill:#526258}
+      .step{font-size:12px;font-weight:700;letter-spacing:1px;fill:#49693b}
+      .wire{fill:none;stroke:#40772b;stroke-width:2.5;marker-end:url(#arrow)}
+      .muted{fill:none;stroke:#77827a;stroke-width:2;stroke-dasharray:6 5;marker-end:url(#muted-arrow)}
+      .card{fill:#fff;stroke:#cad6ca;stroke-width:1.5}
+    </style>
+  </defs>
+  <rect width="1120" height="560" rx="20" fill="#f7f9f5"/>
+  <text x="38" y="38" class="eyebrow">FABRICS · ONE STEP FOR THE WHOLE BATCH</text>
+  <text x="38" y="76" class="heading">Map, evaluate, pull back, integrate.</text>
+  <text x="38" y="104" class="body">Each behaviour is written in its own task space; the fabric combines them in joint space.</text>
+
+  <rect x="38" y="150" width="230" height="150" rx="12" class="card"/>
+  <text x="58" y="178" class="step">01 · TASK MAPS</text>
+  <text x="58" y="208" class="name">q, q̇ → x, ẋ</text>
+  <text x="58" y="236" class="body">Joint limits · palm points</text>
+  <text x="58" y="258" class="body">Collision spheres · slices</text>
+  <text x="58" y="280" class="body">Each with its Jacobian</text>
+
+  <rect x="310" y="150" width="230" height="150" rx="12" class="card"/>
+  <text x="330" y="178" class="step">02 · TERMS</text>
+  <text x="330" y="208" class="name">Metric and force</text>
+  <text x="330" y="236" class="body">Attractors · limit barriers</text>
+  <text x="330" y="258" class="body">Sphere repulsion</text>
+  <text x="330" y="280" class="body">Energies for speed control</text>
+
+  <rect x="582" y="150" width="230" height="150" rx="12" class="card"/>
+  <text x="602" y="178" class="step">03 · PULL BACK</text>
+  <text x="602" y="208" class="name">Sum in joint space</text>
+  <text x="602" y="236" class="body">Through each Jacobian</text>
+  <text x="602" y="258" class="body">into one metric M</text>
+  <text x="602" y="280" class="body">and one force f</text>
+
+  <rect x="854" y="150" width="230" height="150" rx="12" class="card"/>
+  <text x="874" y="178" class="step">04 · INTEGRATE</text>
+  <text x="874" y="208" class="name">q̈ = −M⁻¹ f</text>
+  <text x="874" y="236" class="body">Next position and</text>
+  <text x="874" y="258" class="body">velocity for every</text>
+  <text x="874" y="280" class="body">environment</text>
+
+  <path d="M268 225H302" class="wire"/>
+  <path d="M540 225H574" class="wire"/>
+  <path d="M812 225H846" class="wire"/>
+  <path d="M969 300V360H153V308" class="muted"/>
+  <text x="420" y="384" class="body">next step: new state, new targets</text>
+
+  <rect x="38" y="420" width="1046" height="100" rx="12" fill="#eef4e9" stroke="#bfceb5" stroke-dasharray="7 5"/>
+  <text x="58" y="450" class="step">INPUTS EACH STEP · set_features</text>
+  <text x="58" y="478" class="body">Joint and palm-pose targets · optional torque · world object ids, poses and velocities · action mode toggles</text>
+  <text x="58" y="502" class="body">Written into fixed buffers, so one captured CUDA graph replays every step.</text>
+</svg>

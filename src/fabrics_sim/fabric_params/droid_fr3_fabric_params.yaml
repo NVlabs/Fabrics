@@ -1,0 +1,19 @@
+# droid_fr3 overrides for droid_fabric_params.yaml.
+#
+# droid_fr3 appends a right_gripper sphere to the Droid collision sphere set in
+# collision_spheres/droid_fr3.usda in the droid tree. right_gripper is the TCP between the pads,
+# so a sphere there stands in for a held object. The caller drives its radius at runtime through
+# GlobalFabric.set_sphere_radius, 0 with an empty hand. USD collision spheres need a positive
+# radius, so the authored 0.001 m only seeds it.
+
+fabric_params:
+    # max_metric: the master gripper joint rests at its lower limit (0 rad = open), where
+    # the JL leaf metric saturates and, pulled back through the 1/range Jacobian, adds
+    # ~max_metric/range^2 to the master's cspace mass. With the global 10000 the gripper
+    # cannot close, so only the master slot drops to 0.01.
+    # The lowered slot supports position targets inside the master's joint range [0, 0.8] rad,
+    # the arm_pose_other_cspace_pos and cspace_pos action modes. The weakened limit repulsion
+    # does not pull an out-of-range position target back into range, and the torque action
+    # modes are unsupported for the gripper slot.
+    joint_limit_repulsion:
+        max_metric:     [10000., 10000., 10000., 10000., 10000., 10000., 10000.,   0.01]

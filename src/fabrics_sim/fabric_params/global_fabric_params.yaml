@@ -1,0 +1,174 @@
+# Shared fabric parameters for all robots using GlobalFabric.
+# Attractor and repulsion tuning is identical across robots.
+# Robot-specific parameters (collision spheres, cspace_damping, speed_control,
+# joint_limits) live in each robot's own fabric params file.
+
+fabric_params:
+    arm_geom_cspace_attractor:
+        min_isotropic_mass: 2.
+        max_isotropic_mass: 2.
+        mass_sharpness: 20.0
+        mass_switch_offset: 1.
+        conical_sharpness: 20.
+        conical_gain: 1.
+    hand_geom_cspace_attractor:
+        min_isotropic_mass: 0.02
+        max_isotropic_mass: 0.02
+        mass_sharpness: 20.0
+        mass_switch_offset: 1.
+        conical_sharpness: 20.
+        conical_gain: 1.
+    # JL taskmaps are always normalized — x = (limit - q) / (upper - lower)
+    # lives in [0, 1] over each joint's valid range, regardless of physical
+    # scale (rad vs m). All parameters below are therefore in "fraction of
+    # range" units: e.g. metric_exploder_offset=0.005 means the barrier
+    # saturates within the last 0.5% of each joint's range.
+    joint_limit_repulsion:
+        velocity_gate: True
+        velocity_gate_sharpness: 100.
+        velocity_gate_offset: 0.05
+        breakaway_distance: 0.0
+        breakaway_velocity: 0.
+        soft_relu_gain: 4.
+        metric_scalar: 0.02517
+        metric_exploder_offset: 0.005
+        max_metric: 10000.
+        damping_gain: 5.
+    # Velocity limit on the forcing attractors. Every forcing attractor must
+    # declare speed_control; the caps below are shared defaults that per-robot
+    # files override. Disabled here so a robot opts in explicitly.
+    #   velocity_max              — cap on |ẋ| per coordinate, or on each
+    #                               length-speed_control_group_dim group's L2
+    #                               speed under speed_control_mode: grouped_l2.
+    #                               Enforced by projecting the velocity one step
+    #                               of the commanded acceleration would reach
+    #                               back onto the cap, so the attractor never
+    #                               asks for more than the cap and its own gains
+    #                               are left alone below it. The realized speed
+    #                               can still run a few percent over where other
+    #                               terms contribute motion this one cannot
+    #                               subtract — most visible at very low caps.
+    #   speed_scale               — required (0, 1] derating of velocity_max, so
+    #                               an enabled attractor always states its
+    #                               derating outright (1.0 = none). A consumer
+    #                               may override it wholesale via
+    #                               fabric.set_speed_scale() (absolute, so an
+    #                               annealing schedule cannot compound with it).
+    hand_cspace_attractor:
+        min_isotropic_mass: 2.
+        max_isotropic_mass: 2.
+        mass_sharpness: 10.
+        mass_switch_offset: 0.5
+        conical_sharpness: 40.
+        conical_gain: 50.
+        damping: 25.
+        damping_sharpness: 10.
+        damping_radius: 0.2
+        speed_control: False
+        velocity_max: 3.0
+    arm_cspace_attractor:
+        min_isotropic_mass: 2.
+        max_isotropic_mass: 2.
+        mass_sharpness: 10.
+        mass_switch_offset: 0.5
+        conical_sharpness: 50.
+        conical_gain: 30.
+        damping: 30.
+        damping_sharpness: 10.
+        damping_radius: .25
+        speed_control: False
+        velocity_max: 1.5
+    base_geom_cspace_attractor:
+        min_isotropic_mass: 100.
+        max_isotropic_mass: 100.
+        mass_sharpness: 20.0
+        mass_switch_offset: 1.
+        conical_sharpness: 20.
+        conical_gain: 0.
+    base_cspace_attractor:
+        min_isotropic_mass: 100.
+        max_isotropic_mass: 100.
+        mass_sharpness: 10.
+        mass_switch_offset: 0.5
+        conical_sharpness: 50.
+        conical_gain: 20.
+        damping: 25.
+        damping_sharpness: 20.
+        damping_radius: 1000.
+        speed_control: False
+        velocity_max: 2.0
+    leg_geom_cspace_attractor:
+        min_isotropic_mass: 2.
+        max_isotropic_mass: 2.
+        mass_sharpness: 20.0
+        mass_switch_offset: 1.
+        conical_sharpness: 20.
+        conical_gain: 1.
+    leg_cspace_attractor:
+        min_isotropic_mass: 2.
+        max_isotropic_mass: 2.
+        mass_sharpness: 10.
+        mass_switch_offset: 0.5
+        conical_sharpness: 50.
+        conical_gain: 20.
+        damping: 25.
+        damping_sharpness: 20.
+        damping_radius: .25
+        speed_control: False
+        velocity_max: 2.0
+    head_geom_cspace_attractor:
+        min_isotropic_mass: 1.
+        max_isotropic_mass: 1.
+        mass_sharpness: 20.0
+        mass_switch_offset: 1.
+        conical_sharpness: 20.
+        conical_gain: 1.
+    head_cspace_attractor:
+        min_isotropic_mass: 1.
+        max_isotropic_mass: 1.
+        mass_sharpness: 10.
+        mass_switch_offset: 0.5
+        conical_sharpness: 50.
+        conical_gain: 20.
+        damping: 25.
+        damping_sharpness: 20.
+        damping_radius: .25
+        speed_control: False
+        velocity_max: 1.5
+    palm_attractor:
+        min_isotropic_mass: 1.
+        max_isotropic_mass: 1.
+        mass_sharpness: 10.
+        mass_switch_offset: 0.5
+        conical_sharpness: 40.
+        conical_gain: 50.
+        damping: 50.
+        damping_sharpness: 10.
+        damping_radius: 0.2
+        speed_control: False
+        velocity_max: 1.0
+    energies:
+        # cspace_scalar: EuclideanEnergy scale over non-hand joints (slice
+        # taskmap). Hand joints are intentionally decoupled from the
+        # speed-control / energization budget.
+        cspace_scalar: 0.75
+        # palm_origin_scalar: EuclideanEnergy scale over the stacked arm
+        # palm-origin positions (3 * num_arms dim).
+        palm_origin_scalar: 0.25
+    body_repulsion:
+        max_depth: 2.
+        min_depth: 0.001
+        engage_depth: 1.0
+        breakaway_depth: 0.0
+        metric_scalar: 1.
+        velocity_gate: True
+        velocity_gate_sharpness: 1000.
+        velocity_gate_offset: 0.03
+        rescaled_min_dist: .002198
+        forcing_metric_scalar: 0.01 #.02045
+        geom_metric_scalar: 0.01
+        forcing_metric_budget: 100000.
+        geom_metric_budget: 100000.
+        constant_accel: 5.
+        constant_accel_geom: 65.8
+        damping_gain:  20.

@@ -1,0 +1,42 @@
+{
+  "schema_version": 2,
+  "reference_revision": "323b33867bd8ef004d38eb8a28548423c0c43de7",
+  "kinematics_backend": "warp_sim",
+  "torch": "2.8.0+cu128",
+  "warp": "1.6.2",
+  "newton": "unused",
+  "cuda": "12.8",
+  "gpu": "NVIDIA RTX A6000",
+  "compute_capability": "8.6",
+  "batch_size": 4,
+  "timestep": 0.016666666666666666,
+  "robots": [
+    "franka",
+    "kuka_allegro",
+    "droid",
+    "rizon4s_sharpa"
+  ],
+  "modes": [
+    "cspace_pos",
+    "arm_pose_other_cspace_pos",
+    "arm_pose_other_torque",
+    "torque"
+  ],
+  "probes": [
+    "home",
+    "moving",
+    "near_limits"
+  ],
+  "outputs": [
+    "metric",
+    "force",
+    "metric_inv",
+    "q_next",
+    "qd_next",
+    "qdd_next"
+  ],
+  "executions": [
+    "graph_capturable",
+    "differentiable"
+  ]
+}

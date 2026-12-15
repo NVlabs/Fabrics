@@ -1,0 +1,82 @@
+# Robot-specific fabric parameters for Franka Panda (arm + parallel-jaw gripper)
+# 7 arm joints + 2 finger joints = 9 total
+# Shared attractor/repulsion params are in global_fabric_params.yaml
+
+fabric_params:
+    body_repulsion:
+        # Collision spheres copied from franka_stripped_body_points.urdf:
+        # 1 on link0, 4 each on link1..link5..., 3 on link6, 5 on link7, 25 on hand
+        collision_sphere_pairs: []
+        # Self-collision rules (hand + fingertips <-> proximal arm links)
+        collision_link_prefix_pairs:
+            [["panda_hand", "panda_link0"],
+             ["panda_hand", "panda_link1"],
+             ["panda_hand", "panda_link2"],
+             ["panda_leftfinger", "panda_link0"],
+             ["panda_leftfinger", "panda_link1"],
+             ["panda_leftfinger", "panda_link2"],
+             ["panda_rightfinger", "panda_link0"],
+             ["panda_rightfinger", "panda_link1"],
+             ["panda_rightfinger", "panda_link2"],
+             ["panda_link7", "panda_link0"],
+             ["panda_link7", "panda_link1"],
+             ["panda_link7", "panda_link2"],
+             ["panda_link6", "panda_link0"],
+             ["panda_link6", "panda_link1"],
+             ["panda_link6", "panda_link2"],
+             ["panda_link5", "panda_link0"],
+             ["panda_link5", "panda_link1"],
+             ["panda_link5", "panda_link2"]]
+    # Per-joint JL override: arm joints inherit the strong global barrier
+    # (soft_relu_gain=4, damping_gain=5), while the two prismatic finger joints
+    # use a much weaker barrier so the gripper can reach into the last few mm
+    # of each limit. The taskmap is normalized, so these values share units
+    # across joints (fraction of range / s^2 and 1/s).
+    joint_limit_repulsion:
+        soft_relu_gain: [4.0, 4.0, 4.0, 4.0, 4.0, 4.0, 4.0,    1.0,    1.0   ]
+        damping_gain:   [5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0,    0.1559, 0.1559]
+    # Speed-limit overrides on the shared global attractor blocks (deep-merged
+    # over global_fabric_params.yaml, which keeps them disabled by default).
+    # Arm caps are the Franka Panda per-joint limits (rad/s) that libfranka's
+    # FCI enforces, which is also what franka_with_spheres.urdf declares — below
+    # the datasheet's mechanical 150 deg/s (A1-A4) and 180 deg/s (A5-A7).
+    arm_cspace_attractor:
+        speed_control: True
+        velocity_max: [2.1750, 2.1750, 2.1750, 2.1750, 2.6100, 2.6100, 2.6100]
+        speed_scale: 0.5
+    # The two prismatic fingers are capped in m/s, not rad/s, at the URDF's
+    # 0.2 m/s Franka Hand limit.
+    hand_cspace_attractor:
+        speed_control: True
+        velocity_max: 0.2
+        speed_scale: 1.0
+    # Palm attractor acts on 7 stacked xyz control points. grouped_l2 caps each
+    # point's Cartesian speed (L2 over its xyz velocity) at 1.0 m/s in any
+    # direction — half the Panda's 2 m/s TCP spec, and the same palm cap every
+    # robot in the fleet uses, underated (speed_scale 1.0) — the fleet-wide cap
+    # is the whole budget, unlike the arm caps which derate per-joint maxima.
+    palm_attractor:
+        speed_control: True
+        speed_control_mode: grouped_l2
+        speed_control_group_dim: 3
+        velocity_max: 1.0
+        speed_scale: 1.0
+    cspace_damping:
+        gain: 10.
+    # Legacy energy-based speed regulator, superseded by the per-attractor
+    # velocity caps above: it damped globally once total kinetic energy exceeded
+    # energy_target, which bounds energy rather than any individual joint or
+    # Cartesian speed. Flagged off rather than deleted — the machinery in
+    # BaseFabric.eval_natural is intact, so flipping active back to True restores
+    # the old behavior for comparison.
+    speed_control:
+        active: False
+        energy_target: 1.
+        damping: 100.
+    joint_limits:
+        active: True
+        # 7 arm + 2 finger = 9 joints
+        acceleration: [15., 7.5, 10., 12.5, 15., 20., 20.,
+                       1.0, 1.0]
+        jerk: [7500., 3750., 5000., 6250., 7500., 10000., 10000.,
+               50., 50.]

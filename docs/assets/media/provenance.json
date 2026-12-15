@@ -1,0 +1,24 @@
+{
+  "schema_version": 2,
+  "description": "Project media copied byte-for-byte from this repository's history.",
+  "source": {
+    "format": "repository-history",
+    "attribution": "Media authored by NVIDIA for the Fabrics project",
+    "git": {
+      "commit": "91fbd55da8b5024d4008aa122702d41155d84ba1",
+      "source_directory": "docs/img/gifs",
+      "dirty": false
+    }
+  },
+  "assets": [
+    {
+      "file": "fabrics-collage.gif",
+      "source": "docs/img/gifs/fabrics_collage.gif",
+      "source_commit": "91fbd55da8b5024d4008aa122702d41155d84ba1",
+      "clip": "fabrics-collage",
+      "notes": "Six-panel collage, 852 x 480, 68 frames at 100 ms: simulated and real robot arms and hands controlled with geometric fabrics. It records research uses of fabrics, not only the robot configurations this release ships.",
+      "sha256": "4cf405b0d54396b5e4d0cc949b7a78482cc9135d4d74fda94da146748d227165",
+      "bytes": 11082672
+    }
+  ]
+}

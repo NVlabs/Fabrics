@@ -1,0 +1,53 @@
+# Copyright (c) 2021, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+#
+# This work is made available under the NVIDIA License. See the LICENSE file in the
+# repository root for its terms.
+[build-system]
+requires = ["setuptools>=77.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+extend-exclude = ["deprecated"]
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I"]
+ignore = ["E501"]  # line length handled by formatter
+
+[tool.ruff.lint.per-file-ignores]
+"__init__.py" = ["F401"]  # unused imports in __init__ are re-exports
+
+[tool.ruff.lint.isort]
+known-first-party = ["fabrics_sim"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+
+[tool.pytest.ini_options]
+norecursedirs = [".git", ".venv", "deprecated", "dist"]
+python_files = ["*_test.py"]
+
+[tool.coverage.report]
+# NOTE: Single-quoted strings are required in TOML for regular expressions
+exclude_lines = [
+	"pragma: no cover", # Need to re-enable the standard no cover match
+	'^\s*pass\s*$',  # Skip any pass lines
+]
+
+[tool.mypy]
+disallow_untyped_defs = true
+no_implicit_optional = true
+show_error_codes = true
+warn_unused_ignores = true
+exclude = [
+	"venv",
+]
+
+[[tool.mypy.overrides]]
+module = [
+	"importlib.metadata",
+	"setuptools",
+]
+ignore_missing_imports = true

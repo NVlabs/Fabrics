@@ -1,0 +1,16 @@
+# Copyright (c) 2021, NVIDIA CORPORATION & AFFILIATES.  All rights reserved.
+#
+# This work is made available under the NVIDIA License. See the LICENSE file in the
+# repository root for its terms.
+
+# This file list the additional files that should be included in the package distribution.
+#
+# References:
+# * https://packaging.python.org/guides/using-manifest-in/
+# * https://setuptools.readthedocs.io/en/latest/userguide/datafiles.html
+# * https://stackoverflow.com/questions/6028000/how-to-read-a-static-file-from-inside-a-python-package
+
+# Marker file for PEP 561 (https://www.python.org/dev/peps/pep-0561/) stating that this package uses inline types.
+global-include py.typed
+
+recursive-include src/fabrics_sim *.yaml *.urdf

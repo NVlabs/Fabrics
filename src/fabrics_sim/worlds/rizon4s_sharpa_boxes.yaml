@@ -1,0 +1,46 @@
+# Copyright (c) 2022, NVIDIA CORPORATION & AFFILIATES. All rights reserved.                          
+                                                                                                     
+# This work is made available under the NVIDIA License. See the LICENSE file in the
+# repository root for its terms.
+
+# NOTE: measured specs:
+# table to be at about [0.585, 0. ,0.23] m expressed in robot base coordinates
+# and this table is 1.22 m long and 0.735 m wide
+# fabric walls: 0.53 m in Y, -0.70 m in Y, +0.3 m in Y from table center,
+# -0.45 in X, and floor
+
+table:
+  env_index: all
+  type: box
+  scaling: 0.735 1.22 0.03
+  transform: 0.585 0.0 0.215 0. 0. 0. 1.
+
+left_wall:
+  env_index: all
+  type: box
+  scaling: 1.3 .03 1.1
+  transform: 0.2 .53 .75 0. 0. 0. 1.
+
+right_wall:
+  env_index: all
+  type: box
+  scaling: 1.3 .03 1.1
+  transform: 0.2 -0.7 .75 0. 0. 0. 1.
+
+back_wall:
+  env_index: all
+  type: box
+  scaling: .03 1.1 1.1
+  transform: -0.45 0.0 .75 0. 0. 0. 1.
+
+front_wall:
+  env_index: all
+  type: box
+  scaling: .03 1.1 1.1
+  transform: 0.885 0.0 .75 0. 0. 0. 1.
+
+floor:
+  env_index: all
+  type: box
+  scaling: 1.7 1.1 .03
+  transform: 0. 0. 0. 0. 0. 0. 1.

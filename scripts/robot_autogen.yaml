@@ -1,0 +1,35 @@
+# Per-robot parameters for the URDF->USD autogen pipeline (scripts/urdf_to_usd.py).
+#
+# Baked here so regeneration is REPRODUCIBLE: robots that need non-default
+# importer settings do not silently break when someone reruns the importer.
+# Regenerate with: python scripts/urdf_to_usd.py --models-dir <copy> --robot <name>
+# Explicit CLI flags (--urdf/--usd/--fixed_root_mode/...) still override these.
+#
+# Paths are relative to the required --models-dir working copy.
+#
+# fixed_root_mode: put the fixed articulation root on its anchor link or world joint.
+# fixed_anchor_link: link the `fixed` variant pins to the world; only mobile bases
+#   whose tree root sits below free joints need it.
+# Optional keys (defaults): fixed_base (true), merge_fixed_joints (false),
+#   distance_scale (1.0).
+
+franka:
+  urdf: urdf/franka/franka.urdf
+  usd: USD/franka_sim/franka_sim.usd
+  fixed_root_mode: link
+
+kuka_allegro:
+  prepare_script: build_kuka_base_urdf.py
+  urdf: urdf/kuka_allegro/kuka_allegro_no_spheres.urdf
+  usd: USD/kuka_allegro_sim/kuka_allegro_sim.usd
+  fixed_root_mode: link
+
+rizon4s_sharpa:
+  urdf: urdf/rizon4s_sharpa/rizon4s_sharpa_no_spheres.urdf
+  usd: USD/rizon4s_sharpa/rizon4s_sharpa.usd
+  fixed_root_mode: link
+
+droid:
+  urdf: urdf/droid/droid_robotiq_no_spheres.urdf
+  usd: USD/droid_sim/droid_robotiq.usd
+  fixed_root_mode: link

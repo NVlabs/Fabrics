@@ -1,0 +1,35 @@
+Fabrics README artwork
+
+fabrics-banner.svg is a self-contained SVG composition for the repository README.
+Its accessible title and description identify the image as frames of the project
+collage. The green mark and wordmark follow the documentation brand; the mark is
+original geometric SVG line art. Shapes and typography remain editable vectors.
+
+Source: docs/assets/media/fabrics-collage.gif (see docs/assets/media/provenance.json),
+media authored by NVIDIA for the Fabrics project.
+Source commit: 91fbd55da8b5024d4008aa122702d41155d84ba1
+Source SHA-256: 4cf405b0d54396b5e4d0cc949b7a78482cc9135d4d74fda94da146748d227165
+
+The collage frame is decoded at full resolution to lossless WebP, with no scaling,
+retouching, recoloring or generated content, and embedded byte-for-byte in the SVG.
+It is displayed at its native 852 x 480 pixels. No image, font or script is fetched
+from another server.
+
+fabrics-collage-frame0.webp (embedded)
+  Source frame: index 0 of 68 (100 ms per frame)
+  SHA-256 of embedded WebP: b7fa751843efed8f47ba79bc567a49b5c8ab8acf1d3593c626e0a0eb0e825e07
+  Decoded pixels equal the GIF frame's RGB pixels.
+
+Frame extraction (Pillow 11.3):
+
+  from PIL import Image
+  frame = Image.open("fabrics-collage.gif"); frame.seek(0)
+  frame.convert("RGB").save("fabrics-collage-frame0.webp", lossless=True, quality=100, method=6)
+
+The collage records research uses of geometric fabrics in simulation and on
+hardware. It makes no claim that every robot shown has a configuration in this
+release, and no performance claim.
+
+To update artwork, replace the source frame and the data:image/webp;base64 payload
+together, update the hash and the accessible description, then review both
+standalone and narrow README rendering.

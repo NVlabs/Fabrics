@@ -1,0 +1,18 @@
+Warp URDF importer
+==================
+
+src/fabrics_sim/prod/import_urdf.py is derived from NVIDIA Warp's
+warp/sim/import_urdf.py. The original FABRICS import is recorded in commit
+b150765dfdfad55727f91a5da5c834e083360d61. Its upstream code matches the
+Warp v0.3.1 implementation, with FABRICS annotations and collision controls:
+https://github.com/NVIDIA/warp/blob/d0a109ec48ff52453fba578f1c73fef6d9d70e17/warp/sim/import_urdf.py
+
+Copyright (c) 2022 NVIDIA CORPORATION. All rights reserved.
+
+The corresponding NVIDIA Source Code License for Warp is retained verbatim in
+licenses/warp/LICENSE.md. The current Warp package's license does not replace
+the terms accompanying this copied version.
+
+NVIDIA modified the importer to return kinematics and joint-limit annotations,
+control collision import, support current Warp/Newton APIs, and add USD-derived
+kinematics. NVIDIA's FABRICS modifications are covered by the root LICENSE.

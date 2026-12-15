@@ -1,0 +1,43 @@
+{
+  "schema_version": 2,
+  "reference_revision": "bc43e387a63e2ab3e5f8ab5034eeb0f7283c26a0",
+  "reference_source_sha256": "58859cf8fee5d80a033c8e3019433b43bb400359b812664cd9f73f283a6a82f4",
+  "kinematics_backend": "newton",
+  "torch": "2.11.0+cu128",
+  "warp": "1.17.0",
+  "newton": "1.6.0",
+  "cuda": "12.8",
+  "gpu": "NVIDIA RTX A6000",
+  "compute_capability": "8.6",
+  "batch_size": 4,
+  "timestep": 0.016666666666666666,
+  "robots": [
+    "franka",
+    "kuka_allegro",
+    "droid",
+    "rizon4s_sharpa"
+  ],
+  "modes": [
+    "cspace_pos",
+    "arm_pose_other_cspace_pos",
+    "arm_pose_other_torque",
+    "torque"
+  ],
+  "probes": [
+    "home",
+    "moving",
+    "near_limits"
+  ],
+  "outputs": [
+    "metric",
+    "force",
+    "metric_inv",
+    "q_next",
+    "qd_next",
+    "qdd_next"
+  ],
+  "executions": [
+    "graph_capturable",
+    "differentiable"
+  ]
+}

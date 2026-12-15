@@ -1,0 +1,71 @@
+# Robot configuration for a Droid built on a Franka FR3:
+#   Franka FR3 7-DOF arm + ARTICULATED Robotiq 2F-85 (1 master + 5 mimics).
+#
+# droid_fr3 shares the stock Droid's geometry, since the FR3 has the Panda's kinematics. Its
+# USD (droid_sim/droid_fr3_robotiq.usd) adds the FR3 plant over it: the joint limits the FR3
+# controller enforces, the FR3 link masses on the stock inertials and PhysX Robotiq mimics. The
+# arm speed caps in droid_fabric_params.yaml stay the Panda's, below the FR3's.
+#
+# The 5 mimic joints (right_outer_knuckle_joint, left/right_inner_finger_joint,
+# left/right_inner_finger_knuckle_joint) follow robotiq_finger_joint via
+# the fabric's mimic-kinematics path using their multiplier and offset.
+# They do NOT consume a public cspace DOF. Only the master joint is exposed.
+
+robot:
+  asset_tree: "droid"
+  robot_dir_name: "droid_sim"
+  robot_name: "droid_fr3_fabric"
+  kinematics_source: "usd"
+  fabric_params_base_filename: "droid_fabric_params.yaml"
+  fabric_params_filename: "droid_fr3_fabric_params.yaml"
+
+  viz_robot_dir_name: "droid_sim"
+  viz_robot_name: "droid_fr3_fabric"
+  sim_dt: 0.008333333333333333
+  fabrics_dt: 0.016666666666666666
+  fabric_decimation: 2
+
+  # Default joint config in radians. Length = num INDEPENDENT joints = 8.
+  # 7 arm joints at the Droid env home pose + master finger_joint at 0 rad (open).
+  # Must match the pose the environment resets the arm to: the fabric anchors its cspace
+  # attractor here, so a mismatch snaps the arm toward this pose at every reset.
+  default_config_rad: [0.0, 0.0, 0.0, -1.5124, 0.0, 1.5157, 0.0,
+                       0.0]
+
+  body_parts:
+    - name: "right_arm"
+      type: "arm"
+      joint_names: ["panda_joint1", "panda_joint2", "panda_joint3",
+                     "panda_joint4", "panda_joint5", "panda_joint6",
+                     "panda_joint7"]
+      root_frame: "panda_link0"
+      peak_torque: 30.
+      cspace_attractor_param_key: "arm_cspace_attractor"
+      geom_cspace_attractor_param_key: "arm_geom_cspace_attractor"
+      # 7-point pose encoding via right_gripper + 6 axis-aligned offsets (0.25 m).
+      # Frames live in droid_fr3_robotiq.urdf anchored to robotiq_base_link.
+      palm_control_point_frames:
+        - "right_gripper"
+        - "right_gripper_x"
+        - "right_gripper_x_neg"
+        - "right_gripper_y"
+        - "right_gripper_y_neg"
+        - "right_gripper_z"
+        - "right_gripper_z_neg"
+      palm_attractor_param_key: "palm_attractor"
+      # Frame in which palm pose targets are expressed: panda_link0, the arm base. It is
+      # yawed 180 degrees about z from the robot root base_link, so +x in panda_link0 points
+      # along -x of the root frame.
+      pose_target_frame: "panda_link0"
+
+    - name: "gripper"
+      type: "hand"
+      # Only the master joint is independent. The 5 mimics expand
+      # automatically inside FK via the expand-matrix in the taskmap.
+      # The supported target domain of the master is noted at the max_metric override in
+      # droid_fr3_fabric_params.yaml.
+      joint_names: ["robotiq_finger_joint"]
+      root_frame: "robotiq_base_link"
+      peak_torque: 5.
+      cspace_attractor_param_key: "hand_cspace_attractor"
+      geom_cspace_attractor_param_key: "hand_geom_cspace_attractor"

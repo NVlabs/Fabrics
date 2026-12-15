@@ -1,0 +1,70 @@
+# Robot configuration for Rizon4s arm + Sharpa Wave hand
+# Used by GlobalFabric to construct fabric terms for this robot.
+
+robot:
+  asset_tree: rizon4s_sharpa
+  robot_dir_name: "rizon4s_sharpa"
+  robot_name: "rizon4s_sharpa_fabric"
+  kinematics_source: "usd"
+  fabric_params_filename: "rizon4s_sharpa_fabric_params.yaml"
+
+  viz_robot_dir_name: "rizon4s_sharpa"
+  viz_robot_name: "rizon4s_sharpa_fabric"
+  sim_dt: 0.008333333333333333
+  fabrics_dt: 0.016666666666666666
+  fabric_decimation: 2
+
+  # Default joint config in degrees (length = num_joints = 29)
+  # 7 arm joints + 22 hand joints
+  default_config_deg: [-54.7, -26.2, 71.2, 77.3, 39.2, 36.3, 101.4,
+                        53.4, 0.3, 25.8, 0.0, 50.0,
+                        38.3, 0.0, 49.5, 40.0,
+                        38.6, 0.0, 49.6, 40.0,
+                        38.8, 0.0, 49.7, 40.0,
+                        7.5, 38.8, 0.0, 49.7, 40.0]
+
+  body_parts:
+    - name: "right_arm"
+      type: "arm"
+      joint_names: ["joint1", "joint2", "joint3", "joint4",
+                     "joint5", "joint6", "joint7"]
+      root_frame: "base_link"
+      peak_torque: 15.
+      cspace_attractor_param_key: "arm_cspace_attractor"
+      geom_cspace_attractor_param_key: "arm_geom_cspace_attractor"
+      palm_control_point_frames:
+        - "r_palm_ctrl"
+        - "r_palm_ctrl_xp"
+        - "r_palm_ctrl_xn"
+        - "r_palm_ctrl_yp"
+        - "r_palm_ctrl_yn"
+        - "r_palm_ctrl_zp"
+        - "r_palm_ctrl_zn"
+      palm_attractor_param_key: "palm_attractor"
+      # Frame in which palm pose targets are expressed. For this fixed-base
+      # arm the URDF root link is identity in world; this matches legacy
+      # world-frame behavior bit-exactly.
+      pose_target_frame: "base_link"
+
+    - name: "right_hand"
+      type: "hand"
+      joint_names: ["right_thumb_CMC_FE", "right_thumb_CMC_AA", "right_thumb_MCP_FE",
+                     "right_thumb_MCP_AA", "right_thumb_IP",
+                     "right_index_MCP_FE", "right_index_MCP_AA", "right_index_PIP",
+                     "right_index_DIP",
+                     "right_middle_MCP_FE", "right_middle_MCP_AA", "right_middle_PIP",
+                     "right_middle_DIP",
+                     "right_ring_MCP_FE", "right_ring_MCP_AA", "right_ring_PIP",
+                     "right_ring_DIP",
+                     "right_pinky_CMC", "right_pinky_MCP_FE", "right_pinky_MCP_AA",
+                     "right_pinky_PIP", "right_pinky_DIP"]
+      root_frame: "right_hand_C_MC"
+      peak_torque: 1.1
+      cspace_attractor_param_key: "hand_cspace_attractor"
+      geom_cspace_attractor_param_key: "hand_geom_cspace_attractor"
+      fingertip_frames:
+        - "right_thumb_fingertip"
+        - "right_index_fingertip"
+        - "right_middle_fingertip"
+        - "right_ring_fingertip"
+        - "right_pinky_fingertip"

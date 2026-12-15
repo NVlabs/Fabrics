@@ -1,0 +1,22 @@
+# Copyright (c) 2022, NVIDIA CORPORATION & AFFILIATES. All rights reserved.                          
+                                                                                                     
+# This work is made available under the NVIDIA License. See the LICENSE file in the
+# repository root for its terms.
+
+table:
+  env_index: all
+  type: box
+  scaling: 2. 1. 0.03
+  transform: -0.5725 0.0 -0.015 0. 0. 0. 1.
+
+left_wall:
+  env_index: all
+  type: box
+  scaling: 2. .03 1.
+  transform: -0.5725 -.5 .5 0. 0. 0. 1.
+
+right_wall:
+  env_index: all
+  type: box
+  scaling: 2. .03 1.
+  transform: -0.5725 .5 .5 0. 0. 0. 1.

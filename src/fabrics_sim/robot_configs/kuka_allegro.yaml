@@ -1,0 +1,63 @@
+# Robot configuration for KUKA arm + Allegro hand
+# Used by GlobalFabric to construct fabric terms for this robot.
+
+robot:
+  asset_tree: kuka_allegro
+  robot_dir_name: "kuka_allegro_sim"
+  robot_name: "kuka_allegro_fabric"
+  kinematics_source: "usd"
+  fabric_params_filename: "kuka_allegro_params.yaml"
+
+  viz_robot_dir_name: "kuka_allegro_sim"
+  viz_robot_name: "kuka_allegro_sim"
+  sim_dt: 0.008333333333333333
+  fabrics_dt: 0.016666666666666666
+  fabric_decimation: 2
+
+  # Default joint config in radians (length = num_joints = 23)
+  # 7 arm joints + 16 allegro hand joints
+  default_config_rad: [-0.85, -0.50,  0.76,  1.25, -1.76, 0.90, 0.64,
+                        0.0, 0.75, 0.75, 0.75,
+                        0.0, 0.75, 0.75, 0.75,
+                        0.0, 0.75, 0.75, 0.75,
+                        1.57, 0.5, 0.5, 0.5]
+
+  body_parts:
+    - name: "right_arm"
+      type: "arm"
+      joint_names: ["iiwa7_joint_1", "iiwa7_joint_2", "iiwa7_joint_3",
+                     "iiwa7_joint_4", "iiwa7_joint_5", "iiwa7_joint_6",
+                     "iiwa7_joint_7"]
+      root_frame: "iiwa7_link_0"
+      peak_torque: 30.
+      cspace_attractor_param_key: "arm_cspace_attractor"
+      geom_cspace_attractor_param_key: "arm_geom_cspace_attractor"
+      palm_control_point_frames:
+        - "r_palm_ctrl"
+        - "r_palm_ctrl_xp"
+        - "r_palm_ctrl_xn"
+        - "r_palm_ctrl_yp"
+        - "r_palm_ctrl_yn"
+        - "r_palm_ctrl_zp"
+        - "r_palm_ctrl_zn"
+      palm_attractor_param_key: "palm_attractor"
+      # Frame in which palm pose targets are expressed. For this fixed-base
+      # arm the URDF root link is identity in world; this matches legacy
+      # world-frame behavior bit-exactly.
+      pose_target_frame: "iiwa7_link_0"
+
+    - name: "right_hand"
+      type: "hand"
+      joint_names: ["index_joint_0", "index_joint_1", "index_joint_2", "index_joint_3",
+                     "middle_joint_0", "middle_joint_1", "middle_joint_2", "middle_joint_3",
+                     "ring_joint_0", "ring_joint_1", "ring_joint_2", "ring_joint_3",
+                     "thumb_joint_0", "thumb_joint_1", "thumb_joint_2", "thumb_joint_3"]
+      root_frame: "allegro_mount"
+      peak_torque: 2.
+      cspace_attractor_param_key: "hand_cspace_attractor"
+      geom_cspace_attractor_param_key: "hand_geom_cspace_attractor"
+      fingertip_frames:
+        - "thumb_biotac_tip"
+        - "index_biotac_tip"
+        - "middle_biotac_tip"
+        - "ring_biotac_tip"
