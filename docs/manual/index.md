@@ -13,6 +13,13 @@
   </nav>
   <p class="dex-hero-methods">Attractors <span>·</span> Joint limits <span>·</span> Collision spheres <span>·</span> CUDA graphs</p>
 </section>
+<nav class="dex-package-strip" aria-label="Framework layers">
+  <a href="https://isaac-sim.github.io/IsaacLab/"><b>Isaac Lab <span aria-hidden="true">↗</span></b> Simulate the world</a><i aria-hidden="true">→</i>
+  <span aria-current="page"><b>Fabrics</b> Shape the motion</span><i aria-hidden="true">→</i>
+  <a href="https://nvlabs.github.io/DexRL/"><b>DexRL <span aria-hidden="true">↗</span></b> Define the learning</a><i aria-hidden="true">→</i>
+  <a href="https://nvlabs.github.io/Dex/"><b>Dex <span aria-hidden="true">↗</span></b> Build, train and deploy the task</a><i aria-hidden="true">→</i>
+  <a href="https://nvlabs.github.io/DexScale/dex-scale/"><b>DexScale <span aria-hidden="true">↗</span></b> Run it at scale</a>
+</nav>
 
 <section class="dex-manual-media" aria-label="Geometric fabrics in simulation and on hardware">
   <div class="dex-media-heading"><span>FROM THE PROJECT ARCHIVE</span></div>
