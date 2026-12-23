@@ -8,10 +8,10 @@ moves in an Isaac Lab scene. They need a GPU and the pinned Isaac Lab;
 
 ## Prerequisites
 
-The examples run on **Isaac Sim 6.2** with **Isaac Lab `v3.0.0`**, source
-revision `e3f7d9ff1f5d7f8280de3ece9000b7117f66bcf4`. The `isaaclab` extra in
+The examples run on **Isaac Sim 6.3** with **Isaac Lab v3.1.0**, source
+revision `ea68a5be7af4e4bc6d8f9d8d24f51c2a189af278`. The `isaaclab` extra in
 [`setup.py`](../../setup.py) pins the Isaac Lab packages to that revision. This is
-a source-commit contract, not support for every build labelled 3.0.
+a source-commit contract, not support for every build labelled 3.1.
 
 - **In the Dex workspace**, the [Dex installation guide](https://github.com/NVlabs/Dex#installation)
   installs Isaac Lab already. Use `pip install -e .` there, which keeps its

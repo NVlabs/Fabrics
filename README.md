@@ -21,6 +21,9 @@ and respects joint limits. Fabrics evaluates whole batches of robots at once
 with NVIDIA Warp kernels and PyTorch tensors, and ships hand-designed fabric
 controllers for five robot configurations.
 
+Fabrics was developed by the [Dex team](https://research.nvidia.com/labs/dex-robotics/) at NVIDIA.
+
+[**Documentation**](https://nvlabs.github.io/Fabrics/) ·
 [**Get started**](docs/manual/installation.md) ·
 [**Concepts**](docs/manual/concepts.md) ·
 [**Robots**](docs/manual/robots.md) ·
@@ -48,14 +51,14 @@ the configurations this release ships.
 
 **With Dex and DexRL**, follow the Installation section of the
 [Dex README](https://github.com/NVlabs/Dex#installation): it installs this library
-from `release/1.0.0` together with DexRL and Dex in one command, so their pins
+from `release/1.1.0` together with DexRL and Dex in one command, so their pins
 resolve together.
 
 **On its own**, clone the release and install it into a Python 3.10 or newer
 environment with a CUDA-enabled PyTorch if you want to use a GPU:
 
 ```bash
-git clone --branch release/1.0.0 https://github.com/NVlabs/Fabrics.git fabrics-sim
+git clone --branch release/1.1.0 https://github.com/NVlabs/Fabrics.git fabrics-sim
 cd fabrics-sim
 python -m pip install -e .
 ```
@@ -69,7 +72,7 @@ token.
 | --- | --- |
 | `python -m pip install -e .` | The fabric library and its packaged robot configurations |
 | `.[asset-tools]` | `urdfpy` for the URDF authoring helpers; run `./urdfpy_patch.sh` afterwards |
-| `.[isaaclab]` | Isaac Lab `v3.0.0` at its pinned source revision, for the Isaac Lab examples |
+| `.[isaaclab]` | Isaac Lab v3.1.0 at its pinned source revision, for the Isaac Lab examples |
 
 On Jetson, install the platform's CUDA PyTorch first. See
 [installation](docs/manual/installation.md) for the requirements, the Jetson notes and the
@@ -98,7 +101,7 @@ in collision: False
 ```
 
 The [quickstart](docs/manual/quickstart.md) explains each step. With a GPU,
-Isaac Sim 6.2 and the pinned Isaac Lab `v3.0.0` installed, watch a batch of
+Isaac Sim 6.3 and the pinned Isaac Lab v3.1.0 installed, watch a batch of
 fabric-driven robots cycle through the action modes:
 
 ```bash

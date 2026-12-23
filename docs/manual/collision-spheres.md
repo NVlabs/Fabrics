@@ -87,16 +87,15 @@ parameters keep the collision-pair rules and gains. The runtime
 
 ## Discover self-collision pairs
 
-The `collision_pairs` subcommand samples configurations of a packaged robot and
-selects the link pairs that come close enough to need self-collision avoidance:
-
-```bash
-python scripts/generate_collision_spheres.py collision_pairs --robot rizon4s_sharpa
-```
-
-It prints a suggested `collision_rules` block and, with `--fabric_params_yaml`,
-also writes it into that fabric parameter file. Run `--help` for the sampling
-thresholds.
+The `collision_pairs` subcommand requires URDF link topology. All packaged
+robot configurations use USD kinematics, and the subcommand passes their USD
+path to a URDF XML parser. It therefore cannot run with any packaged
+configuration; automatic discovery is unavailable for these robots. Edit the
+format already used in the fabric parameters' `body_repulsion` block:
+`collision_rules`, or `collision_link_prefix_pairs` for Franka, Droid (including
+Droid FR3) and KUKA–Allegro. When both rule formats are present, `collision_rules`
+takes precedence and the prefix pairs are ignored. An explicit nonempty
+`collision_sphere_pairs` list overrides both rule formats.
 
 ## Per-body-part avoidance
 

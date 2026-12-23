@@ -17,6 +17,9 @@ and its body parts. Five configurations ship with this release.
 | `kuka_allegro` | KUKA LBR iiwa 7 arm with an Allegro hand | `right_arm` (arm), `right_hand` (hand) | 23 | `kuka_allegro` | `kuka_allegro_boxes`: a table, walls, a floor and a box named `camera2` |
 | `rizon4s_sharpa` | Flexiv Rizon 4s arm with a Sharpa Wave hand | `right_arm` (arm), `right_hand` (hand) | 29 | `rizon4s_sharpa` | `rizon4s_sharpa_boxes`: a table, walls and a floor |
 
+World names identify available world files;
+pass the desired world explicitly when constructing `WorldMeshesModel`.
+
 `droid` and `droid_fr3` are two configurations of one asset tree. The Robotiq
 gripper has one public joint; its five mimic joints follow it through the
 fabric's mimic kinematics and do not appear in `q`.

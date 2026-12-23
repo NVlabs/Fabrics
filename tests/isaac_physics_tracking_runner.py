@@ -16,7 +16,6 @@ sys.path.insert(0, str(ROOT / "src"))
 from fabrics_sim.utils.isaaclab_launcher import (
     add_fabrics_isaaclab_args,
     launch_isaaclab_app,
-    physics_cfg_from_args,
     publish_single_env_clone_plan,
 )
 
@@ -256,11 +255,7 @@ def main():
             config["asset_tree"], robot_dir_name, config["robot_name"], fallback_name
         )
 
-        sim_cfg = sim_utils.SimulationCfg(
-            dt=args.physics_dt,
-            device=args.device,
-            physics=physics_cfg_from_args(args),
-        )
+        sim_cfg = simulation_app.sim_cfg.replace(dt=args.physics_dt)
         context_manager = sim_utils.build_simulation_context(
             create_new_stage=True,
             sim_cfg=sim_cfg,

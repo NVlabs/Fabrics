@@ -28,7 +28,6 @@ import argparse
 from fabrics_sim.utils.isaaclab_launcher import (
     add_fabrics_isaaclab_args,
     launch_isaaclab_app,
-    physics_cfg_from_args,
     publish_single_env_clone_plan,
 )
 
@@ -67,8 +66,7 @@ def main():
     from isaaclab import cloner
     from isaaclab.assets import RigidObject, RigidObjectCfg
 
-    sim = sim_utils.SimulationContext(
-        sim_utils.SimulationCfg(dt=1.0 / 60.0, device=device, physics=physics_cfg_from_args(_args)))
+    sim = sim_utils.SimulationContext(_sim_app.sim_cfg.replace(dt=1.0 / 60.0, device=device))
     ground_cfg = sim_utils.GroundPlaneCfg()
     ground_cfg.func("/World/defaultGroundPlane", ground_cfg)
 

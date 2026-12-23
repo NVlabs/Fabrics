@@ -25,7 +25,7 @@ def write_one(values: wp.array(dtype=float)):
     values[0] = 1.0
 
 
-wp.config.quiet = True
+wp.config.log_level = wp.LOG_WARNING
 order = sys.argv[1]
 if order == "warp_first":
     wp.init()

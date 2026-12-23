@@ -10,6 +10,7 @@
   <nav class="dex-hero-actions" aria-label="Start using Fabrics">
     <a class="dex-action-primary" href="installation/">Install Fabrics <span aria-hidden="true">→</span></a>
     <a class="dex-action-secondary" href="quickstart/">Run your first fabric</a>
+    <a class="dex-action-text" href="https://research.nvidia.com/labs/dex-robotics/">Developed by the Dex team at NVIDIA <span aria-hidden="true">↗</span></a>
   </nav>
   <p class="dex-hero-methods">Attractors <span>·</span> Joint limits <span>·</span> Collision spheres <span>·</span> CUDA graphs</p>
 </section>

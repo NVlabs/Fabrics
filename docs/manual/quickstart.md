@@ -23,16 +23,18 @@ log lines, it prints:
 
 ```text
 franka: 4 robots, 9 joints each
-start: max joint error 0.785 rad
-0.5 s: max joint error 0.383 rad
-1.0 s: max joint error 0.010 rad
-1.5 s: max joint error 0.000 rad
-2.0 s: max joint error 0.000 rad
-in collision: False
+start: max joint error 0.785
+0.5 s: max joint error 0.383
+1.0 s: max joint error 0.010
+1.5 s: max joint error 0.000
+2.0 s: max joint error 0.000
+in collision at any step: False
 ```
 
 Four arms, seven arm joints and two finger joints each, reach their target in
 about one and a half simulated seconds without touching the table in their world.
+The joint error is the largest over all joints: radians for the revolute arm
+joints, metres for the prismatic fingers.
 
 ## 2. Read what it does
 
@@ -76,9 +78,11 @@ fabric, then integrates:
 :start-at: object_ids, object_indicator
 ```
 
-`collision_status` holds one flag per environment: true when any of the robot's
-collision spheres has a negative signed distance to an obstacle or to a sphere of
-another body part it is paired with.
+`collision_status` holds one flag per environment for the state last passed to
+`set_features`: true when any of the robot's collision spheres has a negative
+signed distance to an obstacle or to a sphere of another body part it is paired
+with. The script accumulates it over every state it evaluates, the final pose
+included, so the last line reports a contact at any point of the rollout.
 
 ## 3. Change one thing
 
@@ -90,7 +94,8 @@ python docs/manual/examples/first_fabric.py --robot franka --device cuda:0 --bat
 ```
 
 `--robot` takes any configuration in
-[`src/fabrics_sim/robot_configs/`](robots.md). A target halfway between the joint
+[`src/fabrics_sim/robot_configs/`](robots.md) whose collision world is named
+after it, `<robot>_boxes`. A target halfway between the joint
 limits is a check of the pipeline, not a task: on some robots the fabric takes
 longer than two seconds to reach it, or it brings the robot into contact with
 its world, and the script reports what happens rather than asserting success.
@@ -106,7 +111,7 @@ collision avoidance and the geometric terms act in every mode.
 | `arm_pose_other_cspace_pos` | Palm pose targets (`<arm>_pose`: position and ZYX Euler angles) | Joint targets |
 | `arm_pose_other_torque` | Palm pose targets, plus any `torque` entries on arm joints | The `torque` input |
 | `torque` | The `torque` input | The `torque` input |
-| `none` | No target: the robot only avoids collisions and limits | No target |
+| `none` | No caller target: the attractors and the torque input are off; the geometric joint-space attraction toward the rest posture (the default configuration unless `set_geom_cspace_rest_config` changes it) stays on | No caller target |
 
 In `arm_pose_other_torque` the `torque` input reaches every joint, arms
 included: zero its arm entries to drive the arms by palm pose alone, as

@@ -13,7 +13,7 @@ page is complete when `fabrics_sim` imports in the environment you will use.
 
 | You want to | Install |
 | --- | --- |
-| Use Fabrics with Dex and DexRL | Follow the [Dex installation guide](https://github.com/NVlabs/Dex#installation). It installs this library from `release/1.0.0` together with DexRL and Dex in one command, so their pins resolve together. Then skip to [Check the installation](#check-the-installation). |
+| Use Fabrics with Dex and DexRL | Follow the [Dex installation guide](https://github.com/NVlabs/Dex#installation). It installs this library from `release/1.1.0` together with DexRL and Dex in one command, so their pins resolve together. Then skip to [Check the installation](#check-the-installation). |
 | Use Fabrics on its own | Install it into a Python 3.10 or newer environment, as below. |
 
 ## Install the library
@@ -21,7 +21,7 @@ page is complete when `fabrics_sim` imports in the environment you will use.
 Clone the public release and install it in the activated environment:
 
 ```bash
-git clone --branch release/1.0.0 https://github.com/NVlabs/Fabrics.git fabrics-sim
+git clone --branch release/1.1.0 https://github.com/NVlabs/Fabrics.git fabrics-sim
 cd fabrics-sim
 python -m pip install -e .
 ```
@@ -93,9 +93,9 @@ runs on the CPU.
 
 ## With Isaac Sim
 
-The [Isaac Lab examples](isaac-lab.md) run on Isaac Sim 6.2 with Isaac Lab
-`v3.0.0`, source revision `e3f7d9ff1f5d7f8280de3ece9000b7117f66bcf4`. That
-revision is a source-commit contract, not support for every build labelled 3.0.
+The [Isaac Lab examples](isaac-lab.md) run on Isaac Sim 6.3 with Isaac Lab
+v3.1.0, source revision `ea68a5be7af4e4bc6d8f9d8d24f51c2a189af278`. That
+revision is a source-commit contract, not support for every build labelled 3.1.
 The Dex installation installs it already; there, `pip install -e .` keeps its
 editable Isaac Lab checkout. Otherwise install Isaac Sim and that Isaac Lab
 checkout first, then:

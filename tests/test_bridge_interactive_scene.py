@@ -34,7 +34,7 @@ Verifies:
 Gravity is disabled on the cubes so their poses stay deterministic between
 `write_root_pose_to_sim` and the next state read.
 
-Runs in the Isaac Lab 3.0 / Isaac Sim 6.1 environment.
+Runs in the pinned Isaac Lab 3.1 / Isaac Sim 6.3 environment.
 
 -----------------------------------------------------------------------------
 Notes for a full dex integration:
@@ -93,7 +93,6 @@ import argparse
 from fabrics_sim.utils.isaaclab_launcher import (
     add_fabrics_isaaclab_args,
     launch_isaaclab_app,
-    physics_cfg_from_args,
 )
 
 _parser = argparse.ArgumentParser()
@@ -158,7 +157,7 @@ def main():
         )
 
     world_dt = 1.0 / 60.0
-    sim = SimulationContext(sim_utils.SimulationCfg(device=device, dt=world_dt, physics=physics_cfg_from_args(_args)))
+    sim = SimulationContext(_sim_app.sim_cfg.replace(device=device, dt=world_dt))
     scene = InteractiveScene(CubeSceneCfg(num_envs=num_envs, env_spacing=3.0))
     sim.reset()
 

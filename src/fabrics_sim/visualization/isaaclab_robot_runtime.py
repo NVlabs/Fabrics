@@ -9,7 +9,6 @@ stage layout:
 4. control one batched ``Articulation`` view.
 """
 
-import os
 from types import SimpleNamespace
 from typing import TYPE_CHECKING
 
@@ -159,6 +158,9 @@ class IsaacLabRobotRuntime:
         """Batched Isaac Lab runtime.
 
         :param asset_tree: explicitly bound robot tree used unless robot_usd_path is supplied.
+        :param simulation_app: app returned by ``launch_isaaclab_app``; its resolved
+            config supplies the physics, device and viewer choices. If omitted,
+            this runtime launches and owns the app.
 
         The mobile-base options below default to the behaviour this runtime had
         before they existed, so every other robot and example is unchanged:
@@ -235,19 +237,20 @@ class IsaacLabRobotRuntime:
         self._has_base_controller = len(self.base_indices) == 3
 
         self._owns_simulation_app = simulation_app is None
-        self._app_launcher = None
         if simulation_app is None:
-            from isaaclab.app import AppLauncher
+            from isaaclab.sim.simulation_cfg import SimulationCfg
 
-            if not self.viewer_enabled:
-                os.environ["ENABLE_CAMERAS"] = "0"
-            self._app_launcher = AppLauncher(
-                {
-                    "device": device,
-                    "visualizer": ["kit"] if self.viewer_enabled else ["none"],
-                }
+            from fabrics_sim.utils.isaaclab_launcher import launch_isaaclab_app
+
+            launcher_args = SimpleNamespace(
+                device=device,
+                visualizer=["kit"] if self.viewer_enabled else ["none"],
             )
-            self.simulation_app = self._app_launcher.app
+            if physics_cfg is None:
+                launcher_args.physics = "physx"
+            self.simulation_app = launch_isaaclab_app(
+                launcher_args, SimulationCfg(physics=physics_cfg, device=device)
+            )
         else:
             self.simulation_app = simulation_app
 
@@ -262,7 +265,9 @@ class IsaacLabRobotRuntime:
         )
         from fabrics_sim.visualization.usd_initial_state import initial_joint_positions_from_stage
 
-        sim_cfg = sim_utils.SimulationCfg(dt=self._physics_dt, device=device, physics=physics_cfg)
+        sim_cfg = self.simulation_app.sim_cfg.replace(dt=self._physics_dt, device=device)
+        if physics_cfg is not None:
+            sim_cfg.physics = physics_cfg
         sim_cfg.render_interval = 1
         sim_cfg.gravity = (0.0, 0.0, 0.0) if self.mode == "kinematics" else (0.0, 0.0, -9.81)
         self._context_manager = sim_utils.build_simulation_context(

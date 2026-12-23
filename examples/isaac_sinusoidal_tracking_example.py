@@ -28,7 +28,6 @@ sys.path.insert(0, str(ROOT / "src"))
 from fabrics_sim.utils.isaaclab_launcher import (
     add_fabrics_isaaclab_args,
     launch_isaaclab_app,
-    physics_cfg_from_args,
     uses_visualizer,
 )
 from fabrics_sim.utils.usd_variants import merge_usd_variants
@@ -515,11 +514,7 @@ def main():
             print(f"[sinusoidal] gravity FF initialized (scale={gravity_comp_scale:g})", flush=True)
 
         print("[sinusoidal] creating Isaac Lab simulation context", flush=True)
-        sim_cfg = sim_utils.SimulationCfg(
-            dt=args.physics_dt,
-            device=args.device,
-            physics=physics_cfg_from_args(args),
-        )
+        sim_cfg = simulation_app.sim_cfg.replace(dt=args.physics_dt)
         if args.disable_gravity:
             sim_cfg.gravity = (0.0, 0.0, 0.0)
             print("[sinusoidal] gravity disabled (isolating drive gains)", flush=True)

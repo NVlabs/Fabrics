@@ -53,15 +53,22 @@ for part in [*fabric.arm_parts, *fabric.cspace_parts]:
 fabric.set_action_mode("cspace_pos")
 
 object_ids, object_indicator, object_transforms, object_velocities = world.get_object_ids()
+# Joint errors mix radians (revolute joints) and metres (prismatic joints such as fingers).
 print(f"{args.robot}: {args.batch_size} robots, {fabric.num_joints} joints each")
-print(f"start: max joint error {(q - target).abs().max().item():.3f} rad")
+print(f"start: max joint error {(q - target).abs().max().item():.3f}")
+# set_features refreshes collision_status for the state it is given, so the flag is
+# accumulated over every evaluated state, the final one included.
+collided = torch.zeros(args.batch_size, dtype=torch.bool, device=args.device)
 for step in range(1, 121):
     fabric.set_features(
         targets, q, qd, object_ids, object_indicator, object_transforms, object_velocities
     )
+    collided |= fabric.collision_status
     q, qd, qdd = integrator.step(q, qd, qdd, timestep_s)
     if step % 30 == 0:
-        print(
-            f"{step * timestep_s:.1f} s: max joint error {(q - target).abs().max().item():.3f} rad"
-        )
-print(f"in collision: {bool(fabric.collision_status.any())}")
+        print(f"{step * timestep_s:.1f} s: max joint error {(q - target).abs().max().item():.3f}")
+fabric.set_features(
+    targets, q, qd, object_ids, object_indicator, object_transforms, object_velocities
+)
+collided |= fabric.collision_status
+print(f"in collision at any step: {bool(collided.any())}")

@@ -173,6 +173,30 @@ class DocumentationBuildTests(unittest.TestCase):
             guide.write_text('<h1 id="renamed">Install</h1>')
             with self.assertRaisesRegex(ValueError, "missing anchor"):
                 check_links(site)
+            # A page reached through an in-site symlink is checked for the anchor too.
+            (site / "alias.html").symlink_to(guide)
+            (site / "index.html").write_text('<a href="alias.html#install">Guide</a>')
+            with self.assertRaisesRegex(ValueError, "missing anchor"):
+                check_links(site)
+
+    def test_link_checker_rejects_targets_outside_the_site(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            site = Path(directory) / "site"
+            site.mkdir()
+            (Path(directory) / "README.md").write_text("Beside the site, not in it")
+            (site / "index.html").write_text('<a href="../README.md">README</a>')
+            with self.assertRaisesRegex(ValueError, "outside the site"):
+                check_links(site)
+            # Pages serves the directory's contents, so climbing back into it by name fails too.
+            (site / "guide").mkdir()
+            (site / "guide/index.html").write_text("Guide")
+            (site / "index.html").write_text('<a href="../site/guide/">Guide</a>')
+            with self.assertRaisesRegex(ValueError, "outside the site"):
+                check_links(site)
+            # A percent-encoded leading slash is still an absolute path once decoded.
+            (site / "index.html").write_text('<a href="%2FREADME.md">README</a>')
+            with self.assertRaisesRegex(ValueError, "deployment-root-dependent"):
+                check_links(site)
 
     def test_command_checker_reads_options_per_script_and_subcommand(self) -> None:
         source = "test"

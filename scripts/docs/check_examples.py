@@ -23,10 +23,10 @@ REPOSITORY_DIRECTORIES = ("examples/", "scripts/", "tests/", "docs/", "src/")
 ENVIRONMENT_ASSIGNMENT = re.compile(r"^[A-Z_][A-Z0-9_]*=")
 
 # Options `isaaclab.app.add_launcher_args` declares at the Isaac Lab revision setup.py pins
-# (source/isaaclab_physx/isaaclab_physx/app/kit_launcher.py, KitLauncher.add_launcher_args).
+# (source/isaaclab_isaacsim/isaaclab_isaacsim/app/kit_launcher.py, KitLauncher.add_launcher_args).
 # The docs build cannot import Isaac Lab, so the list is recorded with the revision it was
 # read from; a different pin fails until the list is read again from that revision.
-ISAACLAB_REVISION = "e3f7d9ff1f5d7f8280de3ece9000b7117f66bcf4"
+ISAACLAB_REVISION = "ea68a5be7af4e4bc6d8f9d8d24f51c2a189af278"
 ISAACLAB_LAUNCHER_OPTIONS = frozenset(
     {
         "--livestream",

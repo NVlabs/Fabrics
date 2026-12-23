@@ -20,7 +20,7 @@ Then verifies:
   3. After physics stepping (cube falls under gravity), the bridge tracks the
     new pose on the next push_candidate_poses / refresh_nearest_k call.
 
-Runs in the Isaac Lab 3.0 / Isaac Sim 6.1 environment.
+Runs in the pinned Isaac Lab 3.1 / Isaac Sim 6.3 environment.
 """
 
 # -------- Isaac Lab must boot BEFORE any omni/pxr/isaaclab import --------
@@ -29,7 +29,6 @@ import argparse
 from fabrics_sim.utils.isaaclab_launcher import (
     add_fabrics_isaaclab_args,
     launch_isaaclab_app,
-    physics_cfg_from_args,
     publish_single_env_clone_plan,
 )
 
@@ -65,8 +64,7 @@ def main():
     # ----------------------------------------------------------------------
     # Scene setup: ground plane + one cube as a RigidObject
     # ----------------------------------------------------------------------
-    sim = sim_utils.SimulationContext(
-        sim_utils.SimulationCfg(dt=world_dt, device=device, physics=physics_cfg_from_args(_args)))
+    sim = sim_utils.SimulationContext(_sim_app.sim_cfg.replace(dt=world_dt, device=device))
     ground_cfg = sim_utils.GroundPlaneCfg()
     ground_cfg.func("/World/defaultGroundPlane", ground_cfg)
 

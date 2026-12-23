@@ -24,7 +24,6 @@ import yaml
 from fabrics_sim.utils.isaaclab_launcher import (
     add_fabrics_isaaclab_args,
     launch_isaaclab_app,
-    physics_cfg_from_args,
 )
 
 _launcher_parser = argparse.ArgumentParser(add_help=False)
@@ -90,11 +89,7 @@ def _run_robot(robot_name, args):
     if root_mode == "floating":
         local_z += 0.05
 
-    sim_cfg = sim_utils.SimulationCfg(
-        dt=args.dt,
-        device=args.device,
-        physics=physics_cfg_from_args(args),
-    )
+    sim_cfg = _simulation_app.sim_cfg.replace(dt=args.dt)
     sim_cfg.render_interval = 1
     context = sim_utils.build_simulation_context(
         create_new_stage=True,

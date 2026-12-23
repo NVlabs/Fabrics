@@ -37,12 +37,12 @@ def runtime_boundary(monkeypatch: pytest.MonkeyPatch) -> RuntimeState:
     """Fake the native launchers Isaac Lab resolves by path, recording which ones it starts."""
     import isaaclab.app.sim_launcher as native
     import isaaclab.utils
-    from isaaclab_physx.physics import PhysxCfg
+    from isaaclab_isaacsim.physics import PhysxCfg
 
     state = RuntimeState()
 
     def resolve_launcher(path: str) -> type:
-        class Launcher:
+        class Launcher(native.SimulationLauncher):
             device = None
 
             def __init__(self, args: dict[str, str | bool | int | list[str] | None]) -> None:
@@ -76,26 +76,28 @@ def runtime_boundary(monkeypatch: pytest.MonkeyPatch) -> RuntimeState:
         ("ovphysx", "none", False),
     ],
 )
-def test_launch_publishes_settings_and_owns_runtime(
+def test_launch_retains_config_and_owns_runtime(
     physics: str,
     visualizer: str,
     kit: bool,
     runtime_boundary: RuntimeState,
 ) -> None:
-    from isaaclab.app.settings_manager import get_settings_manager
-    from isaaclab_physx.physics import PhysxCfg
+    from isaaclab_isaacsim.physics import PhysxCfg
 
     args = SimpleNamespace(
         physics=physics, visualizer=[visualizer], device="cpu", max_visible_envs=3
     )
     app = launch_isaaclab_app(args)
     try:
-        settings = get_settings_manager()
-        assert settings.get("/isaaclab/visualizer/types") == (
-            "" if visualizer == "none" else visualizer
+        sim_cfg = app.sim_cfg.replace(dt=0.01)
+        assert sim_cfg.dt == 0.01
+        assert sim_cfg.device == "cpu"
+        assert sim_cfg is not app.sim_cfg
+        assert [viewer.backend.visualizer_type for viewer in sim_cfg.visualizer_cfgs] == (
+            [] if visualizer == "none" else ["newton" if visualizer == "newton_gl" else visualizer]
         )
-        assert settings.get("/isaaclab/visualizer/disable_all") is (visualizer == "none")
-        assert settings.get("/isaaclab/visualizer/max_visible_envs") == 3
+        assert all(viewer.max_visible_envs == 3 for viewer in sim_cfg.visualizer_cfgs)
+        assert type(sim_cfg.physics) is type(physics_cfg_from_args(args))
         # Kit is the only native launcher these selections start.
         assert runtime_boundary.started == ([PhysxCfg.launcher_type] if kit else [])
         assert app.is_running()
@@ -133,3 +135,95 @@ def test_launch_rejects_invalid_backend_without_starting_runtime(
     with pytest.raises(ValueError, match="physics"):
         launch_isaaclab_app(SimpleNamespace(physics="invalid", visualizer=["none"], device="cpu"))
     assert runtime_boundary.started == []
+
+
+def test_launch_retains_supplied_solver_and_resolves_optional_device(
+    runtime_boundary: RuntimeState,
+) -> None:
+    from isaaclab.sim.simulation_cfg import SimulationCfg
+    from isaaclab_newton.physics import NewtonCfg
+
+    cfg = SimulationCfg(device="cpu", physics=NewtonCfg(), dt=0.02)
+    cfg.physics.solver_cfg.iterations = 7
+    args = SimpleNamespace(device=None, visualizer=["none"])
+    app = launch_isaaclab_app(args, cfg)
+    try:
+        assert app.sim_cfg is cfg
+        assert args.device == "cpu"
+        assert cfg.physics.solver_cfg.iterations == 7
+        assert cfg.dt == 0.02
+        assert cfg.visualizer_cfgs == []
+        assert runtime_boundary.started == []
+    finally:
+        app.close()
+
+
+@pytest.mark.parametrize("own_app", [False, True])
+@pytest.mark.parametrize("viewer", [False, True])
+@pytest.mark.parametrize("physics", ["physx", "newton_mjwarp"])
+def test_robot_runtime_passes_resolved_viewers_to_simulation(
+    monkeypatch: pytest.MonkeyPatch,
+    runtime_boundary: RuntimeState,
+    own_app: bool,
+    viewer: bool,
+    physics: str,
+) -> None:
+    import isaaclab.sim as sim_utils
+    from isaaclab.sim.simulation_cfg import SimulationCfg
+
+    import fabrics_sim.visualization.isaaclab_robot_runtime as robot_runtime
+
+    class ContextBoundary(Exception):
+        pass
+
+    configs: list[SimulationCfg] = []
+
+    def capture_context(*, sim_cfg: SimulationCfg, **kwargs: bool) -> None:
+        configs.append(sim_cfg)
+        raise ContextBoundary
+
+    monkeypatch.setattr(sim_utils, "build_simulation_context", capture_context)
+    monkeypatch.setattr(robot_runtime, "runtime_variant_selections", lambda *args: {})
+    args = SimpleNamespace(
+        physics=physics, device="cpu", visualizer=["kit"] if viewer else ["none"]
+    )
+    physics_cfg = None
+    if physics == "newton_mjwarp":
+        physics_cfg = physics_cfg_from_args(args)
+        physics_cfg.solver_cfg.iterations = 7
+    app = None
+    if not own_app:
+        app = launch_isaaclab_app(args)
+    runtime = robot_runtime.IsaacLabRobotRuntime.__new__(robot_runtime.IsaacLabRobotRuntime)
+    try:
+        with pytest.raises(ContextBoundary):
+            runtime.__init__(
+                "unused",
+                "unused",
+                1,
+                "cpu",
+                None,
+                0,
+                [],
+                robot_usd_path="unused.usda",
+                asset_tree="fixture",
+                simulation_app=app,
+                viewer_enabled=viewer,
+                physics_dt=0.02,
+                physics_cfg=physics_cfg,
+            )
+        assert len(configs) == 1
+        assert configs[0].dt == 0.02
+        assert configs[0].device == "cpu"
+        assert [cfg.backend.visualizer_type for cfg in configs[0].visualizer_cfgs] == (
+            ["kit"] if viewer else []
+        )
+        if physics_cfg is None:
+            assert type(configs[0].physics).__name__ == "PhysxCfg"
+        else:
+            assert configs[0].physics is physics_cfg
+            assert configs[0].physics.solver_cfg.iterations == 7
+        assert configs[0] is not runtime.simulation_app.sim_cfg
+    finally:
+        runtime.simulation_app.close()
+    assert runtime_boundary.closed == ([0] if physics == "physx" or viewer else [])

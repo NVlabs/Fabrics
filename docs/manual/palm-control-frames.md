@@ -14,7 +14,10 @@ robots, every hand uses one canonical palm frame:
 computes this frame from two knuckle positions and writes the URDF links and
 joints needed for pose control: an `r_palm_ctrl` (or `l_palm_ctrl`) frame
 parented to the palm link, plus six directional control points at ±0.25 m along
-each canonical axis (`--offset` changes the distance).
+each canonical axis. Keep the default `--offset 0.25` for assets used with
+`GlobalFabric`: its `convert_transform_to_points` method constructs targets at
+±0.25 m, so a different offset would make the asset's control points inconsistent
+with those targets.
 
 Run it on a [working copy](asset-trees.md#working-copies-for-asset-regeneration)
 of the robot's tree, never on the Hugging Face cache.
@@ -50,7 +53,8 @@ python scripts/generate_palm_control_frames.py \
     --mode separate --output_file rizon4s_palm_points.urdf
 ```
 
-A robot with two hands takes one `--hands` entry per hand:
+A robot with two hands takes one `--hands` entry per hand (replace the
+example link names with those in its URDF):
 
 ```bash
 python scripts/generate_palm_control_frames.py \

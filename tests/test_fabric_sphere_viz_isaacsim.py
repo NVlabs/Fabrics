@@ -57,7 +57,6 @@ def main():
     from fabrics_sim.utils.isaaclab_launcher import (
         add_fabrics_isaaclab_args,
         launch_isaaclab_app,
-        physics_cfg_from_args,
     )
 
     parser = argparse.ArgumentParser(description=__doc__)
@@ -69,9 +68,7 @@ def main():
     simulation_app = launch_isaaclab_app(args)
     import isaaclab.sim as sim_utils
 
-    sim_cfg = sim_utils.SimulationCfg(
-        dt=1.0 / 120.0, device=args.device, physics=physics_cfg_from_args(args)
-    )
+    sim_cfg = simulation_app.sim_cfg.replace(dt=1.0 / 120.0)
     sim_cfg.render_interval = 1
     sim_cfg.gravity = (0.0, 0.0, -9.81)
     context_manager = sim_utils.build_simulation_context(

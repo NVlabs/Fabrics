@@ -4,10 +4,12 @@ import os
 import sys
 from collections.abc import Callable
 from contextlib import ExitStack
+from types import SimpleNamespace
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from isaaclab.physics import PhysicsCfg
+    from isaaclab.physics.physics_manager_cfg import PhysicsCfg
+    from isaaclab.sim.simulation_cfg import SimulationCfg
 
 
 def add_fabrics_isaaclab_args(parser: argparse.ArgumentParser) -> None:
@@ -46,7 +48,13 @@ class _SimulationApp:
     it still shuts its runtime down.
     """
 
-    def __init__(self, runtime: ExitStack, is_running: Callable[[], bool] | None) -> None:
+    def __init__(
+        self,
+        runtime: ExitStack,
+        is_running: Callable[[], bool] | None,
+        sim_cfg: "SimulationCfg",
+    ) -> None:
+        self.sim_cfg = sim_cfg
         self._runtime = runtime
         self._is_running = is_running
         self._running = True
@@ -77,10 +85,17 @@ def publish_single_env_clone_plan(sim, asset_cfgs, *, env_spacing=1.0):
     return plan
 
 
-def launch_isaaclab_app(args: argparse.Namespace) -> _SimulationApp:
-    """Launch the selected runtime, retaining polling and explicit close for examples."""
+def launch_isaaclab_app(
+    args: argparse.Namespace, sim_cfg: "SimulationCfg | None" = None
+) -> _SimulationApp:
+    """Launch and retain the resolved config, polling and explicit close for examples.
+
+    Simulation contexts copy ``app.sim_cfg`` to preserve the launcher's viewer and
+    device selections. A supplied config retains its solver settings when no
+    physics selector is passed.
+    """
     from isaaclab.app import launch_simulation
-    from isaaclab.physics import PhysicsCfg
+    from isaaclab.sim.simulation_cfg import SimulationCfg
     from isaaclab.utils import has_kit
 
     if not uses_visualizer(args) and not getattr(args, "enable_cameras", False):
@@ -88,9 +103,14 @@ def launch_isaaclab_app(args: argparse.Namespace) -> _SimulationApp:
         # experience even when no visualizer is requested. These examples do
         # not use camera sensors, so no-visualizer runs should be pure physics.
         os.environ["ENABLE_CAMERAS"] = "0"
-    launcher_args = {**vars(args), "physics": normalize_physics_backend(args.physics)}
+    launcher_args = vars(args).copy()
+    if launcher_args.get("physics") is not None:
+        launcher_args["physics"] = normalize_physics_backend(launcher_args["physics"])
+    if sim_cfg is None:
+        sim_cfg = SimulationCfg()
     with ExitStack() as runtime:
-        runtime.enter_context(launch_simulation(PhysicsCfg(), launcher_args))
+        runtime.enter_context(launch_simulation(sim_cfg, launcher_args))
+        args.device = sim_cfg.device
         is_running = None
         if has_kit():
             from omni.kit.app import get_app
@@ -98,7 +118,7 @@ def launch_isaaclab_app(args: argparse.Namespace) -> _SimulationApp:
             is_running = get_app().is_running
         # pop_all hands the started runtime to the app, which outlives this block; a
         # failure before this line unwinds the runtime here instead.
-        return _SimulationApp(runtime.pop_all(), is_running)
+        return _SimulationApp(runtime.pop_all(), is_running, sim_cfg)
 
 
 def normalize_physics_backend(physics: str) -> str:
@@ -107,12 +127,17 @@ def normalize_physics_backend(physics: str) -> str:
         # The examples' PhysX selector means Isaac Sim, not v3's automatic backend.
         "physx": "isaacsim_physx",
     }
-    return aliases.get(physics, physics)
+    backend = aliases.get(physics, physics)
+    if backend not in ("isaacsim_physx", "newton_mjwarp", "newton_vbd", "ovphysx"):
+        raise ValueError(f"Invalid physics backend: {physics!r}")
+    return backend
 
 
 def physics_cfg_from_args(args: argparse.Namespace) -> "PhysicsCfg":
-    """Resolve the example's explicit backend through the public config scan."""
-    from isaaclab.app import scan
-    from isaaclab.physics import PhysicsCfg
+    """Resolve the example's explicit backend through public launch validation."""
+    from isaaclab.app import validate_launch
+    from isaaclab.physics.physics_manager_cfg import PhysicsCfg
 
-    return scan(PhysicsCfg(), {"physics": normalize_physics_backend(args.physics)}).effective_cfg
+    cfg = SimpleNamespace(physics=PhysicsCfg())
+    validate_launch(cfg, {"physics": normalize_physics_backend(args.physics)})
+    return cfg.physics

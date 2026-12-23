@@ -51,7 +51,7 @@ def test_initialize_warp_nests_its_cache_under_warps_resolved_cache(
         run_python(
             [
                 "-c",
-                "import warp; warp.config.quiet = True; warp.init();"
+                "import warp; warp.config.log_level = warp.LOG_WARNING; warp.init();"
                 " print(warp.config.kernel_cache_dir)",
             ],
             env,

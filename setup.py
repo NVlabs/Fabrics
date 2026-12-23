@@ -35,8 +35,14 @@ INSTALL_REQUIRES = [
 ]
 
 # Optional simulator packages must come from the same tested source revision.
-ISAACLAB_REVISION = "e3f7d9ff1f5d7f8280de3ece9000b7117f66bcf4"
-ISAACLAB_PACKAGES = ("isaaclab", "isaaclab_physx", "isaaclab_newton", "isaaclab_visualizers", "isaaclab_ov")
+ISAACLAB_REVISION = "ea68a5be7af4e4bc6d8f9d8d24f51c2a189af278"
+ISAACLAB_PACKAGES = (
+    "isaaclab",
+    "isaaclab_isaacsim",
+    "isaaclab_newton",
+    "isaaclab_visualizers",
+    "isaaclab_ov",
+)
 setuptools.setup(
     install_requires=INSTALL_REQUIRES,
     extras_require={
@@ -44,6 +50,6 @@ setuptools.setup(
         "isaaclab": [
             f"{name} @ git+https://github.com/isaac-sim/IsaacLab.git@{ISAACLAB_REVISION}#subdirectory=source/{name}"
             for name in ISAACLAB_PACKAGES
-        ]
+        ],
     },
 )
